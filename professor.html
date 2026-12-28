@@ -86,8 +86,9 @@ input[type=file]{color:#fff;max-width:100%}
 .rk .r span.p{width:48px;text-align:center;font-size:1.6rem}
 .rk .r span.n{flex:1}
 .rk .r span.s{font-variant-numeric:tabular-nums}
-.pod{display:flex;gap:14px;align-items:flex-end;justify-content:center;margin:24px 0;min-height:260px}
-.pod div{background:var(--navy);border:4px solid var(--gold);border-radius:24px 24px 0 0;text-align:center;padding:12px;width:28%;max-width:260px}
+.pod{display:flex;gap:14px;align-items:flex-end;justify-content:center;margin:24px 0;min-height:300px}
+.pod>div{background:var(--navy);border:5px solid var(--gold);border-radius:28px 28px 0 0;text-align:center;padding:14px 8px;width:28%;max-width:260px;min-width:0}
+.pod>div.w1{background:var(--gold);color:var(--navy);border-color:#fff}
 .pod .n{font-weight:800;font-size:1.2rem;word-break:break-word}
 .pod .m{font-size:2.6rem}
 ol{padding-left:22px;line-height:1.55}
@@ -2615,13 +2616,13 @@ function openLobby(){
   show('s-lobby');play('abertura',true);
   S.stream=S.rt.stream('rooms/'+S.code,c=>{S.cache=c;onData()},st=>{ if(st==='off')msg('m-lobby','Conexão instável… tentando de novo.'); else if(st==='on')msg('m-lobby',''); else if(st==='denied')msg('m-lobby','O Firebase recusou a conexão. Revise as regras.');});
 }
-function players(){const p=(S.cache&&S.cache.players)||{};return Object.keys(p).filter(k=>p[k]&&p[k].n).map(k=>({id:k,n:p[k].n,s:p[k].s||0,k:p[k].k||0}))}
+function players(){const p=(S.cache&&S.cache.players)||{};return Object.keys(p).filter(k=>p[k]&&p[k].n).map(k=>({id:k,n:p[k].n,av:p[k].av||'',s:p[k].s||0,k:p[k].k||0}))}
 function onData(){
   const ps=players();
   if(S.phase==='lobby'){
     $('np').textContent=ps.length;$('b-ini').disabled=ps.length<1;
     const pl=$('plist');pl.innerHTML='';
-    ps.forEach(p=>{const c=document.createElement('span');c.className='chip';c.textContent=p.n;const x=document.createElement('b');x.textContent='×';x.title='Remover';x.onclick=()=>S.rt.del('rooms/'+S.code+'/players/'+p.id).catch(()=>{});c.appendChild(x);pl.appendChild(c)});
+    ps.forEach(p=>{const c=document.createElement('span');c.className='chip';c.textContent=(p.av?p.av+' ':'')+p.n;const x=document.createElement('b');x.textContent='×';x.title='Remover';x.onclick=()=>S.rt.del('rooms/'+S.code+'/players/'+p.id).catch(()=>{});c.appendChild(x);pl.appendChild(c)});
   }
   if(S.phase==='q'){
     const a=(S.cache&&S.cache.answers&&S.cache.answers[S.qi])||{};
@@ -2744,17 +2745,17 @@ async function rank(){
 }
 function draw(id,list,max){
   const el=$(id);el.innerHTML='';
-  list.slice(0,max).forEach((p,i)=>{const r=document.createElement('div');r.className='r';r.innerHTML='<span class="p"></span><span class="n"></span><span class="s"></span>';r.children[0].textContent=['🥇','🥈','🥉'][i]||(i+1)+'º';r.children[1].textContent=p.n;r.children[2].textContent=p.s2+' pts';el.appendChild(r)});
+  list.slice(0,max).forEach((p,i)=>{const r=document.createElement('div');r.className='r';r.innerHTML='<span class="p"></span><span class="n"></span><span class="s"></span>';r.children[0].textContent=['🥇','🥈','🥉'][i]||(i+1)+'º';r.children[1].textContent=(p.av?p.av+'  ':'')+p.n;r.children[2].textContent=p.s2+' pts';el.appendChild(r)});
 }
 async function endGame(){
   S.phase='end';
   const res={};S.ord.forEach(p=>{res[p.id]=[p.ok,p.pts,p.s2,p.rank]});
   const pod=$('pod');pod.innerHTML='';
-  const top=S.ord.slice(0,3);const order=[1,0,2];const hs=[190,260,150];
-  order.forEach(i=>{const p=top[i];if(!p)return;const d=document.createElement('div');d.style.height=hs[order.indexOf(i)]+'px';d.innerHTML='<div class="m">'+['🥇','🥈','🥉'][i]+'</div><div class="n"></div><div class="small"></div>';d.children[1].textContent=p.n;d.children[2].textContent=p.s2+' pts';d.style.background='rgba(255,255,255,.22)';pod.appendChild(d)});
+  const top=S.ord.slice(0,3);const order=[1,0,2];const hs=[230,300,190];
+  order.forEach(i=>{const p=top[i];if(!p)return;const d=document.createElement('div');d.style.height=hs[order.indexOf(i)]+'px';d.innerHTML='<div class="m">'+['🥇','🥈','🥉'][i]+'</div><div class="av" style="font-size:2.6rem"></div><div class="n"></div><div class="small"></div>';d.children[1].textContent=p.av||'';d.children[2].textContent=p.n;d.children[3].textContent=p.s2+' pts';if(i===0)d.className='w1';pod.appendChild(d)});
   draw('rk-all',S.ord,200);
   show('s-end');stopAll();play('abertura',true);
-  try{ await S.rt.put('rooms/'+S.code+'/pub',{st:'end',n:S.qs.length,res,seq:Date.now()}) }catch(e){}
+  try{ await S.rt.put('rooms/'+S.code+'/pub',{st:'end',n:S.qs.length,res,top:S.ord.slice(0,3).map(p=>[p.n,p.av||'',p.s2]),seq:Date.now()}) }catch(e){}
 }
 $('b-csv').onclick=()=>{
   const rows=[['Posição','Nome','Pontos']].concat(S.ord.map(p=>[p.rank,p.n,p.s2]));
