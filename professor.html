@@ -157,7 +157,7 @@ ol{padding-left:22px;line-height:1.55}
   <div id="qtxt"></div>
   <div id="opts"></div>
   <div id="expl"></div>
-  <div class="actions"><button class="btn" id="b-main"></button></div>
+  <div class="actions"><button class="btn" id="b-main"></button><button class="btn sec" id="b-pause">⏸ Pausar</button><button class="btn sec" id="b-skip">⏭ Pular</button><button class="btn sec" id="b-end">⏹ Encerrar jogo</button></div>
   <div class="msg" id="m-q"></div>
 </section>
 
@@ -165,7 +165,7 @@ ol{padding-left:22px;line-height:1.55}
 <section class="scr" id="s-rank">
   <h1 id="rk-t">🏆 Placar</h1>
   <div class="rk" id="rk"></div>
-  <div class="actions"><button class="btn" id="b-rk"></button></div>
+  <div class="actions"><button class="btn" id="b-rk"></button><button class="btn sec" id="b-end2">⏹ Encerrar jogo</button></div>
 </section>
 
 <!-- FIM -->
@@ -2627,7 +2627,7 @@ function onData(){
     const a=(S.cache&&S.cache.answers&&S.cache.answers[S.qi])||{};
     const n=Object.keys(a).filter(k=>ps.some(p=>p.id===k)).length;
     $('ans').textContent='Respostas: '+n+'/'+ps.length;
-    if(ps.length&&n>=ps.length&&!S.revealT){S.revealT=setTimeout(reveal,700)}
+    if(ps.length&&n>=ps.length&&!S.revealT&&!S.paused){S.revealT=setTimeout(reveal,700)}
   }
 }
 $('b-sair').onclick=async()=>{ if(!confirm('Cancelar a sala? Os alunos que já entraram serão desconectados.'))return; await closeRoom(); };
@@ -2646,7 +2646,7 @@ $('b-ini').onclick=()=>{
   nextQ(0);
 };
 async function nextQ(i){
-  S.qi=i;S.revealT=null;S.susp=false;
+  S.qi=i;S.revealT=null;S.susp=false;S.paused=false;S.rs=0;S.seq=Date.now();S.remP=0;
   const q=S.qs[i];
   const ord=shuffle([0,1,2,3]);           // posição -> índice original (0 = correta)
   S.opts=ord.map(k=>q.o[k]);S.cor=ord.indexOf(0);
@@ -2655,25 +2655,57 @@ async function nextQ(i){
   const o=$('opts');o.className='';o.innerHTML='';
   S.opts.forEach((t,k)=>{const d=document.createElement('div');d.className='op';d.innerHTML='<b class="L">'+LETRA[k]+'</b><u style="background:'+COR[k]+'">'+FORM[k]+'</u><span></span><span class="cnt"></span>';d.children[2].textContent=t;o.appendChild(d)});
   $('expl').style.display='none';$('ans').textContent='Respostas: 0/'+players().length;
-  $('b-main').textContent='Encerrar agora';$('b-main').onclick=reveal;
+  $('b-main').textContent='Encerrar agora';$('b-main').onclick=reveal;$('b-pause').style.display='';$('b-skip').style.display='';$('b-pause').textContent='⏸ Pausar';
   $('tfill').style.width='100%';$('tbar').style.display='block';
   S.phase='q';show('s-q');stopAll();play('pergunta',false);
   try{
-    await S.rt.put('rooms/'+S.code+'/pub',{st:'q',qi:i,n:S.qs.length,secs:S.secs,seq:Date.now()});
+    await S.rt.put('rooms/'+S.code+'/pub',{st:'q',qi:i,n:S.qs.length,secs:S.secs,seq:S.seq});
   }catch(e){msg('m-q','Falha ao enviar a pergunta aos alunos. Verifique a internet.');}
-  S.t0=Date.now();clearInterval(S.iv);S.iv=setInterval(tick,200);tick();
+  S.dl=Date.now()+S.secs*1000;clearInterval(S.iv);S.iv=setInterval(tick,200);tick();
 }
 function tick(){
   if(S.phase!=='q')return;
-  const left=S.secs*1000-(Date.now()-S.t0);
-  $('timer').textContent=Math.max(0,Math.ceil(left/1000));
+  const left=S.paused?S.remP:S.dl-Date.now();
+  $('timer').textContent=S.paused?'⏸':Math.max(0,Math.ceil(left/1000));
   $('tfill').style.width=Math.max(0,left/(S.secs*1000)*100)+'%';
+  if(S.paused)return;
   if(left<=30000&&!S.susp){S.susp=true;stop('pergunta');play('suspense',false)}
   if(left<=-1200&&!S.revealT)reveal();
 }
+function qPub(){return {st:'q',qi:S.qi,n:S.qs.length,secs:S.secs,seq:S.seq,pz:S.paused?1:0,rs:S.rs,rem:Math.round(S.remP)}}
+async function togglePause(){
+  if(S.phase!=='q'||S.busy)return;
+  if(!S.paused){
+    S.paused=true;S.remP=Math.max(0,S.dl-Date.now());S.rs++;
+    if(AU.suspense)AU.suspense.pause();if(AU.pergunta)AU.pergunta.pause();
+    $('b-pause').textContent='▶ Retomar';tick();
+  }else{
+    S.paused=false;S.dl=Date.now()+S.remP;S.rs++;
+    if(S.susp&&AU.suspense){const q=AU.suspense.play();if(q&&q.catch)q.catch(()=>{})}
+    $('b-pause').textContent='⏸ Pausar';tick();
+  }
+  try{ await S.rt.put('rooms/'+S.code+'/pub',qPub()) }catch(e){ msg('m-q','Falha ao enviar a pausa aos alunos.') }
+}
+function skipQ(){
+  if(S.phase!=='q'||S.busy)return;
+  clearInterval(S.iv);clearTimeout(S.revealT);stopAll();
+  if(S.qi>=S.qs.length-1){computeOrd();endGame();return}
+  nextQ(S.qi+1);
+}
+function computeOrd(){
+  const ps=players().map(p=>({...p,s2:p.s,k2:p.k,ok:0,pts:0}));
+  ps.sort((a,b)=>b.s2-a.s2||a.n.localeCompare(b.n));ps.forEach((p,i)=>p.rank=i+1);S.ord=ps;
+}
+function endNow(){
+  if(S.busy||S.phase==='end'||S.phase==='setup'||S.phase==='lobby')return;
+  if(!confirm('Encerrar o jogo agora? O pódio será mostrado com a pontuação atual.'))return;
+  clearInterval(S.iv);clearTimeout(S.revealT);stopAll();
+  if(S.phase==='q'||!S.ord)computeOrd();
+  endGame();
+}
 async function reveal(){
   if(S.phase!=='q'||S.busy)return;
-  S.busy=true;clearInterval(S.iv);clearTimeout(S.revealT);stop('suspense');stop('pergunta');
+  S.busy=true;S.paused=false;clearInterval(S.iv);clearTimeout(S.revealT);stop('suspense');stop('pergunta');
   const ps=players();
   const ans=(S.cache&&S.cache.answers&&S.cache.answers[S.qi])||{};
   const cnt=[0,0,0,0];const res={};const upd={};
@@ -2695,7 +2727,7 @@ async function reveal(){
   [...$('opts').children].forEach((d,k)=>{d.classList.add(k===S.cor?'yes':'no');d.querySelector('.cnt').textContent=cnt[k]});
   const e=$('expl');e.textContent=S.qs[S.qi].e||'';e.style.display=e.textContent?'block':'none';
   $('timer').textContent='';$('tbar').style.display='none';
-  $('b-main').textContent='Ver placar';$('b-main').onclick=rank;
+  $('b-main').textContent='Ver placar';$('b-main').onclick=rank;$('b-pause').style.display='none';$('b-skip').style.display='none';
   try{ await S.rt.patch('rooms/'+S.code,upd) }catch(err){ msg('m-q','Falha ao enviar o resultado aos alunos. Verifique a internet.') }
   S.busy=false;
 }
@@ -2736,6 +2768,7 @@ document.addEventListener('keydown',e=>{
   const b={lobby:'b-ini',q:'b-main',rev:'b-main',rank:'b-rk'}[S.phase];
   if(b&&!$(b).disabled)$(b).click();
 });
+$('b-pause').onclick=togglePause;$('b-skip').onclick=skipQ;$('b-end').onclick=endNow;$('b-end2').onclick=endNow;
 window.__S=S;
 })();
 </script></body></html>

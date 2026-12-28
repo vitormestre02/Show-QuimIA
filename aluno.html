@@ -46,6 +46,7 @@ input{width:100%;max-width:340px;font:inherit;font-size:1.3rem;padding:14px;bord
   <div id="grid"></div>
 </section>
 
+<section class="scr" id="s-pause"><div class="big">⏸</div><h1>Jogo pausado</h1><p>O professor pausou. O tempo está parado.</p></section>
 <section class="scr" id="s-sent"><div class="big">📨</div><h1>Resposta enviada!</h1><p>Aguarde o resultado no telão…</p></section>
 <section class="scr tm" id="s-late"><div class="big">⏰</div><h1>Tempo esgotado</h1><p>Você não respondeu a tempo.</p></section>
 <section class="scr" id="s-calc"><div class="big">⏳</div><h1>Calculando…</h1></section>
@@ -141,7 +142,7 @@ const KEY='smq-'+CODE;
 try{ const sv=JSON.parse(localStorage.getItem(KEY)||'null'); if(sv){pid=sv.pid;name=sv.name;$('name').value=name} }catch(e){}
 function rid(){const c='abcdefghjkmnpqrstuvwxyz23456789';let s='';for(let i=0;i<8;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
 
-let pub=null,seq=null,t0=0,tInt=null,answeredSeq=null,joined=false;
+let pub=null,seq=null,t0=0,dl=0,frozen=false,rsSeen=0,tInt=null,answeredSeq=null,joined=false;
 
 function join(){
   name=$('name').value.trim().slice(0,16);
@@ -176,9 +177,10 @@ function grid(){
 }
 function answer(i){
   if(!pub||pub.st!=='q'||answeredSeq===pub.seq) return;
-  const left=pub.secs*1000-(performance.now()-t0);
+  if(frozen) return;
+  const left=dl-performance.now();
   if(left<=0) return;
-  const ms=Math.max(0,Math.round(performance.now()-t0));
+  const ms=Math.max(0,Math.round(pub.secs*1000-left));
   const mySeq=pub.seq,qi=pub.qi;
   answeredSeq=mySeq;show('s-sent');
   if(navigator.vibrate) try{navigator.vibrate(30)}catch(e){}
@@ -187,20 +189,22 @@ function answer(i){
   });
 }
 function tick(){
-  if(!pub||pub.st!=='q'){return}
-  const left=pub.secs*1000-(performance.now()-t0);
+  if(!pub||pub.st!=='q'||frozen){return}
+  const left=dl-performance.now();
   $('tfill').style.width=Math.max(0,left/(pub.secs*1000)*100)+'%';
   if(left<=0){ if(answeredSeq!==pub.seq) late('Tempo esgotado','Você não respondeu a tempo.'); }
 }
 function render(){
   if(!pub){ return }
-  if(pub.seq!==seq){ seq=pub.seq; t0=performance.now(); clearInterval(tInt); if(pub.st==='q'){ tInt=setInterval(tick,250); } }
+  if(pub.seq!==seq){ seq=pub.seq; t0=performance.now(); dl=t0+(pub.secs||0)*1000; frozen=false; rsSeen=0; clearInterval(tInt); if(pub.st==='q'){ tInt=setInterval(tick,250); } }
+  if(pub.st==='q'&&(pub.rs||0)!==rsSeen){ rsSeen=pub.rs||0; if(pub.pz){ frozen=true; } else { frozen=false; dl=performance.now()+(pub.rem!=null?pub.rem:0); } }
   $('qn').textContent=(pub.st==='q'||pub.st==='rev'||pub.st==='rank')?('Pergunta '+(pub.qi+1)+'/'+pub.n):'';
   $('tbar').style.display=pub.st==='q'?'block':'none';
   if(pub.st==='lobby'){ show('s-wait'); }
   else if(pub.st==='q'){
-    if(answeredSeq===pub.seq) show('s-sent');
-    else if(pub.secs*1000-(performance.now()-t0)<=0) late('Tempo esgotado','Você não respondeu a tempo.');
+    if(frozen) show('s-pause');
+    else if(answeredSeq===pub.seq) show('s-sent');
+    else if(dl-performance.now()<=0) late('Tempo esgotado','Você não respondeu a tempo.');
     else { if(!$('grid').children.length) grid(); show('s-q'); tick(); }
   }
   else if(pub.st==='rev'||pub.st==='rank'){
