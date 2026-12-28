@@ -1,0 +1,2706 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Show do Milhão Química — Professor</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#2b1055,#46178f 60%,#1a0b3d);color:#fff;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:18px}
+.scr{display:none}.scr.on{display:block}
+h1{margin:0 0 6px;font-size:1.8rem}h2{margin:0 0 10px}
+.card{background:rgba(255,255,255,.1);border-radius:16px;padding:18px;margin:12px 0}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input[type=text],input[type=url],select{width:100%;font:inherit;padding:10px;border-radius:10px;border:0;color:#222}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:150px}
+.chk{display:flex;gap:8px;flex-wrap:wrap}
+.chk label{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);padding:8px 14px;border-radius:999px;margin:0;cursor:pointer}
+.btn{font:inherit;font-weight:800;font-size:1.1rem;padding:12px 24px;border:0;border-radius:12px;background:#fff;color:#46178f;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.btn.sec{background:rgba(255,255,255,.18);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.small{font-size:.85rem;opacity:.85}
+.msg{background:#e21b3c;border-radius:10px;padding:10px;margin:10px 0;display:none}
+.msg.on{display:block}
+.ok{color:#9be37a}
+/* lobby */
+.lobby{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:center}
+.codebox{background:#fff;color:#46178f;border-radius:16px;padding:16px 28px;text-align:center}
+.codebox .c{font-size:4.2rem;font-weight:900;letter-spacing:.12em;line-height:1}
+#qr{background:#fff;padding:12px;border-radius:12px;width:260px;height:260px}
+#qr svg{width:100%;height:100%}
+#plist{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.chip{background:rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-weight:700;display:flex;gap:8px;align-items:center}
+.chip b{cursor:pointer;opacity:.6}
+/* pergunta */
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
+#tbar{height:12px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden;margin:8px 0}
+#tfill{height:100%;background:#fff;width:100%;transition:width .2s linear}
+#qtxt{font-size:clamp(1.3rem,3vw,2.2rem);font-weight:800;text-align:center;background:#fff;color:#222;border-radius:16px;padding:20px;margin:10px 0;line-height:1.3}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.op{border-radius:14px;padding:18px;font-size:clamp(1rem,2.2vw,1.5rem);font-weight:700;display:flex;gap:12px;align-items:center;position:relative;min-height:84px}
+.op i{font-style:normal;font-size:1.8rem;width:36px;text-align:center}
+.op .cnt{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:1.8rem;font-weight:900;display:none}
+.rev .op.no{opacity:.28}
+.rev .op.yes{outline:5px solid #fff}
+.rev .op .cnt{display:block}
+#expl{display:none;background:rgba(255,255,255,.15);border-radius:12px;padding:14px;margin:12px 0;font-size:1.1rem;line-height:1.4}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+#timer{font-size:2.4rem;font-weight:900;min-width:60px;text-align:center}
+/* ranking */
+.rk{display:flex;flex-direction:column;gap:8px}
+.rk .r{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.14);border-radius:12px;padding:12px 16px;font-size:1.3rem;font-weight:700}
+.rk .r span.p{width:40px;text-align:center;font-size:1.5rem}
+.rk .r span.n{flex:1}
+.rk .r span.s{font-variant-numeric:tabular-nums}
+.pod{display:flex;gap:14px;align-items:flex-end;justify-content:center;margin:24px 0;min-height:260px}
+.pod div{background:rgba(255,255,255,.2);border-radius:14px 14px 0 0;text-align:center;padding:12px;width:28%;max-width:260px}
+.pod .n{font-weight:800;font-size:1.2rem;word-break:break-word}
+.pod .m{font-size:2.6rem}
+details{margin:8px 0}summary{cursor:pointer;font-weight:700}
+ol{padding-left:22px;line-height:1.55}
+</style></head><body><div class="wrap">
+
+<!-- CONFIGURAÇÃO -->
+<section class="scr on" id="s-setup">
+  <h1>🧪 Show do Milhão Química — Painel do professor</h1>
+  <p class="small">Os alunos entram pelo celular (QR code) e respondem com quatro botões coloridos. Você projeta esta tela.</p>
+  <div class="card">
+    <h2>1. Conexão (só na primeira vez)</h2>
+    <label for="db">Endereço do banco de dados (Firebase)</label>
+    <input type="url" id="db" placeholder="https://seu-projeto-default-rtdb.firebaseio.com" autocomplete="off">
+    <div class="small">Cole o endereço que aparece no topo da aba "Realtime Database" do Firebase. Ele fica salvo neste navegador.</div>
+    <div class="msg" id="m-db"></div>
+  </div>
+  <div class="card">
+    <h2>2. Perguntas</h2>
+    <label>Séries</label>
+    <div class="chk" id="c-ser">
+      <label><input type="checkbox" value="1" checked> 1º ano EM</label>
+      <label><input type="checkbox" value="2" checked> 2º ano EM</label>
+      <label><input type="checkbox" value="3" checked> 3º ano EM</label>
+    </div>
+    <label>Nível</label>
+    <div class="chk" id="c-niv">
+      <label><input type="checkbox" value="1" checked> Fácil</label>
+      <label><input type="checkbox" value="2" checked> Médio</label>
+      <label><input type="checkbox" value="3" checked> Difícil</label>
+    </div>
+    <div class="row">
+      <div><label for="nq">Nº de perguntas</label><select id="nq"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div>
+      <div><label for="secs">Tempo por pergunta</label><select id="secs"><option>15</option><option>20</option><option selected>30</option><option>45</option><option>60</option><option>90</option></select></div>
+    </div>
+    <div class="small" id="pool"></div>
+  </div>
+  <details class="card"><summary>🎵 Músicas (opcional — ficam só neste computador)</summary>
+    <p class="small">Escolha arquivos de áudio do seu computador. Eles não são enviados a lugar nenhum.</p>
+    <div class="row">
+      <div><label>Abertura (sala de espera)</label><input type="file" accept="audio/*" data-k="abertura"></div>
+      <div><label>Transição (entre perguntas)</label><input type="file" accept="audio/*" data-k="pergunta"></div>
+      <div><label>Suspense (últimos 30 s)</label><input type="file" accept="audio/*" data-k="suspense"></div>
+    </div>
+    <div class="small" id="aud-st"></div>
+  </details>
+  <div class="actions"><button class="btn" id="b-criar">Criar sala</button></div>
+  <div class="msg" id="m-setup"></div>
+</section>
+
+<!-- SALA DE ESPERA -->
+<section class="scr" id="s-lobby">
+  <h1>Entre pelo celular</h1>
+  <div class="lobby">
+    <div id="qr"></div>
+    <div>
+      <div class="codebox"><div class="small" style="color:#46178f">Código da sala</div><div class="c" id="code"></div></div>
+      <p class="small" style="margin-top:10px">Ou abra:<br><b id="link" style="word-break:break-all"></b></p>
+    </div>
+  </div>
+  <div class="card"><div class="top"><span>Jogadores: <b id="np">0</b></span><span class="small">Toque no × para remover alguém</span></div><div id="plist"></div></div>
+  <div class="actions"><button class="btn" id="b-ini" disabled>Iniciar jogo</button><button class="btn sec" id="b-sair">Cancelar sala</button></div>
+  <div class="msg" id="m-lobby"></div>
+</section>
+
+<!-- PERGUNTA / RESULTADO -->
+<section class="scr" id="s-q">
+  <div class="top"><span id="qn"></span><span id="timer"></span><span id="ans"></span></div>
+  <div id="tbar"><div id="tfill"></div></div>
+  <div id="qtxt"></div>
+  <div id="opts"></div>
+  <div id="expl"></div>
+  <div class="actions"><button class="btn" id="b-main"></button></div>
+  <div class="msg" id="m-q"></div>
+</section>
+
+<!-- PLACAR -->
+<section class="scr" id="s-rank">
+  <h1 id="rk-t">🏆 Placar</h1>
+  <div class="rk" id="rk"></div>
+  <div class="actions"><button class="btn" id="b-rk"></button></div>
+</section>
+
+<!-- FIM -->
+<section class="scr" id="s-end">
+  <h1>🏁 Fim de jogo!</h1>
+  <div class="pod" id="pod"></div>
+  <div class="rk" id="rk-all"></div>
+  <div class="actions"><button class="btn" id="b-csv">Baixar resultados (CSV)</button><button class="btn sec" id="b-fim">Fechar sala e apagar dados</button></div>
+</section>
+</div>
+<script>
+/* ---- Cliente mínimo do Firebase Realtime Database (REST + SSE), sem SDK ---- */
+function normDb(u){
+  u=(u||'').trim().replace(/\/+$/,'');
+  if(!u) return '';
+  if(!/^https?:\/\//i.test(u)) u='https://'+u;
+  return u;
+}
+function setAt(root,path,val){
+  const parts=path.split('/').filter(Boolean);
+  if(!parts.length) return val===undefined?null:val;
+  if(root===null||typeof root!=='object') root={};
+  let cur=root;
+  for(let i=0;i<parts.length-1;i++){
+    const k=parts[i];
+    if(cur[k]===null||typeof cur[k]!=='object') cur[k]={};
+    cur=cur[k];
+  }
+  const last=parts[parts.length-1];
+  if(val===null||val===undefined) delete cur[last]; else cur[last]=val;
+  return prune(root);
+}
+function prune(o){
+  if(o===null||typeof o!=='object') return o;
+  for(const k of Object.keys(o)){
+    const v=prune(o[k]);
+    if(v&&typeof v==='object'&&!Object.keys(v).length) delete o[k];
+  }
+  return Object.keys(o).length?o:null;
+}
+function Rt(base){
+  const U=p=>base+'/'+p+'.json';
+  const chk=r=>{ if(!r.ok){ const e=new Error('HTTP '+r.status); e.status=r.status; throw e; } return r; };
+  return {
+    base,
+    get:p=>fetch(U(p)).then(chk).then(r=>r.json()),
+    put:(p,v)=>fetch(U(p),{method:'PUT',body:JSON.stringify(v)}).then(chk),
+    patch:(p,v)=>fetch(U(p),{method:'PATCH',body:JSON.stringify(v)}).then(chk),
+    del:p=>fetch(U(p),{method:'DELETE'}).then(chk),
+    stream(p,onData,onState){
+      let cache=null,es=null,dead=false,timer=null;
+      const open=()=>{
+        if(dead) return;
+        es=new EventSource(U(p));
+        es.onopen=()=>onState&&onState('on');
+        es.addEventListener('put',e=>{
+          const d=JSON.parse(e.data);
+          cache=setAt(cache,d.path,d.data);
+          onData(cache);
+        });
+        es.addEventListener('patch',e=>{
+          const d=JSON.parse(e.data);
+          for(const k in d.data) cache=setAt(cache,(d.path.replace(/\/$/,''))+'/'+k,d.data[k]);
+          onData(cache);
+        });
+        const bad=e=>{ onState&&onState('denied'); };
+        es.addEventListener('cancel',bad);
+        es.addEventListener('auth_revoked',bad);
+        es.onerror=()=>{
+          onState&&onState('off');
+          if(es.readyState===2){ es.close(); clearTimeout(timer); timer=setTimeout(open,2500); }
+        };
+      };
+      open();
+      return {close(){dead=true;clearTimeout(timer);if(es)es.close();}};
+    }
+  };
+}
+const COR=['#e21b3c','#1368ce','#d89e00','#26890c'];   /* vermelho, azul, amarelo, verde */
+const FORM=['▲','◆','●','■'];
+const LETRA=['A','B','C','D'];
+
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+const BANK=[{"d":1,"q":"Qual partícula subatômica possui carga elétrica negativa?","o":["Elétron","Próton","Nêutron","Pósitron"],"e":"O elétron tem carga −1. O próton é positivo e o nêutron não tem carga. O pósitron é a antipartícula do elétron e tem carga positiva.","s":1},{"d":1,"q":"Quem propôs o modelo atômico em que os elétrons ocupam níveis de energia quantizados?","o":["Bohr","Dalton","Thomson","Rutherford"],"e":"Niels Bohr (1913) propôs que o elétron só pode ocupar certos níveis de energia e que emite ou absorve energia ao saltar entre eles.","s":1},{"d":1,"q":"O núcleo atômico é composto por:","o":["Prótons e nêutrons","Elétrons e prótons","Elétrons e nêutrons","Somente prótons"],"e":"O núcleo contém prótons (carga positiva) e nêutrons (sem carga). Os elétrons ficam na eletrosfera.","s":1},{"d":1,"q":"O número atômico (Z) corresponde ao número de:","o":["Prótons","Nêutrons","Elétrons de valência","Níveis de energia"],"e":"Z é o número de prótons do núcleo. Em um átomo neutro, é igual ao número de elétrons, mas o que define o elemento é o número de prótons.","s":1},{"d":1,"q":"Qual é o elemento mais eletronegativo da Tabela Periódica?","o":["Flúor","Oxigênio","Cloro","Nitrogênio"],"e":"O flúor é pequeno e tem forte atração nuclear sobre os elétrons de ligação, por isso é o mais eletronegativo (cerca de 4,0 na escala de Pauling).","s":1},{"d":1,"q":"Ao descer em um grupo da Tabela Periódica, o raio atômico tende a:","o":["Aumentar","Diminuir","Permanecer constante","Oscilar sem tendência"],"e":"Descendo no grupo, surgem novas camadas eletrônicas, então o átomo fica maior.","s":1},{"d":2,"q":"Ao longo de um período, da esquerda para a direita, a energia de ionização tende a:","o":["Aumentar","Diminuir","Permanecer constante","Ser sempre nula"],"e":"Da esquerda para a direita, o raio diminui e o núcleo atrai mais os elétrons, então é cada vez mais difícil removê-los.","s":1},{"d":1,"q":"Qual é o símbolo químico do sódio?","o":["Na","So","Sd","Sn"],"e":"Na vem de natrium, nome latino do sódio. Sn é o estanho.","s":1},{"d":1,"q":"Qual é o símbolo químico do potássio?","o":["K","P","Po","Pt"],"e":"K vem de kalium, nome latino do potássio. P é o fósforo, Po é o polônio e Pt é a platina.","s":1},{"d":1,"q":"Qual é o número atômico do oxigênio?","o":["8","6","7","10"],"e":"O oxigênio tem 8 prótons, logo Z = 8. Lítio 3, berílio 4, boro 5, carbono 6, nitrogênio 7, oxigênio 8.","s":1},{"d":2,"q":"Qual das moléculas tem geometria linear?","o":["CO2","H2O","NH3","CH4"],"e":"No CO2 o carbono não tem par isolado: a molécula é linear (180°). H2O é angular, NH3 é piramidal e CH4 é tetraédrica.","s":1},{"d":1,"q":"Qual é a geometria molecular do metano (CH4)?","o":["Tetraédrica","Angular","Trigonal plana","Linear"],"e":"Quatro regiões de densidade eletrônica se afastam ao máximo: geometria tetraédrica, com ângulos de 109,5°.","s":1},{"d":2,"q":"Qual é a geometria molecular do BF3?","o":["Trigonal plana","Tetraédrica","Angular","Linear"],"e":"Três regiões de densidade eletrônica, sem par isolado, formam um triângulo plano com ângulos de 120°.","s":1},{"d":2,"q":"Qual é a geometria molecular do NH3, segundo a teoria VSEPR?","o":["Trigonal piramidal","Tetraédrica","Angular","Linear"],"e":"São 4 regiões eletrônicas, mas uma delas é um par isolado; por isso a molécula forma uma pirâmide de base triangular (ângulo ≈ 107°).","s":1},{"d":2,"q":"Qual das moléculas é polar?","o":["H2O","CO2","BF3","CCl4"],"e":"A água é angular, e por isso os dipolos O–H não se anulam. CO2, BF3 e CCl4 são simétricas e têm momento dipolar resultante zero.","s":1},{"d":1,"q":"A ligação química no NaCl é predominantemente:","o":["Iônica","Covalente polar","Covalente apolar","Metálica"],"e":"O sódio cede um elétron ao cloro, formando Na{^+} e Cl{^-} unidos por atração eletrostática.","s":1},{"d":2,"q":"Qual é a ligação entre os átomos na molécula de O2?","o":["Covalente dupla","Iônica","Metálica","Ligação de hidrogênio"],"e":"Cada oxigênio compartilha dois pares de elétrons com o outro: O=O.","s":1},{"d":2,"q":"Qual é o tipo de ligação no HCl?","o":["Covalente polar","Iônica","Metálica","Covalente apolar"],"e":"H e Cl compartilham um par de elétrons, que fica deslocado para o cloro, mais eletronegativo, formando um dipolo.","s":1},{"d":2,"q":"A ligação metálica pode ser descrita como:","o":["Cátions em rede mergulhados em um mar de elétrons","Compartilhamento localizado de pares de elétrons","Transferência total de nêutrons","Atração entre dipolos permanentes"],"e":"Nos metais, os elétrons de valência ficam livres (deslocalizados) em torno dos cátions, o que explica a condução de eletricidade e o brilho.","s":1},{"d":2,"q":"Qual é a força intermolecular mais intensa entre as listadas?","o":["Ligação de hidrogênio","Dipolo-dipolo","Forças de London","Todas têm a mesma intensidade"],"e":"A ligação de hidrogênio é a mais forte das interações intermoleculares, seguida do dipolo-dipolo e depois das forças de London.","s":1},{"d":2,"q":"Qual é a interação predominante entre moléculas de I2?","o":["Forças de London (dispersão)","Dipolo-dipolo","Ligação de hidrogênio","Iônica"],"e":"I2 é apolar. Entre moléculas apolares só existem dipolos instantâneos (forças de London).","s":1},{"d":2,"q":"Qual das moléculas é apolar?","o":["CH4","H2O","NH3","HF"],"e":"O CH4 é tetraédrico e simétrico, então os dipolos C–H se cancelam. As outras têm dipolo resultante.","s":1},{"d":2,"q":"Entre CH3OH e CH3CH3, qual tem a maior temperatura de ebulição?","o":["CH3OH","CH3CH3","São iguais","Depende apenas da pressão"],"e":"O CH3OH tem o grupo OH, que forma ligações de hidrogênio. O CH3CH3 (etano) é apolar e só tem forças de London.","s":1},{"d":1,"q":"Qual é o gás nobre do 3º período?","o":["Argônio","Neônio","Xenônio","Criptônio"],"e":"O argônio (Ar, Z = 18) é o gás nobre do 3º período.","s":1},{"d":1,"q":"Qual destes elementos pertence ao grupo 2 (alcalino-terrosos)?","o":["Mg","Na","Al","K"],"e":"O magnésio (Mg) está no grupo 2. Na e K são alcalinos (grupo 1) e Al é do grupo 13.","s":1},{"d":2,"q":"Qual é a camada de valência do sódio neutro (Z = 11)?","o":["3s{^1}","3p{^6}","2p{^6}","4s{^2}"],"e":"1s² 2s² 2p⁶ 3s¹. O único elétron do nível mais externo está no subnível 3s.","s":1},{"d":1,"q":"Um ânion é:","o":["Uma espécie com carga negativa","Uma espécie neutra","Um cátion com várias cargas","Uma molécula polar"],"e":"Ânions são íons com carga negativa, formados quando o átomo ganha elétrons.","s":1},{"d":3,"q":"Qual é o número de oxidação do oxigênio no peróxido de hidrogênio (H2O2)?","o":["−1","−2","0","+1"],"e":"2(+1) + 2x = 0, logo x = −1. Nos peróxidos, o oxigênio tem NOX −1.","s":1},{"d":3,"q":"Qual é a hibridização do carbono no etino (C2H2)?","o":["sp","sp{^2}","sp{^3}","sp{^3}d"],"e":"Cada carbono tem 2 regiões de densidade eletrônica (uma ligação simples e uma tripla): hibridização sp, geometria linear.","s":1},{"d":3,"q":"Qual é a hibridização dos carbonos no eteno (C2H4)?","o":["sp{^2}","sp","sp{^3}","sp{^2}d"],"e":"Cada C tem 3 regiões de densidade eletrônica: hibridização sp², geometria trigonal plana.","s":1},{"d":1,"q":"Qual é a melhor definição de eletronegatividade?","o":["Tendência de um átomo atrair elétrons em uma ligação","Energia necessária para remover um elétron","Tamanho do átomo","Número de massa"],"e":"Eletronegatividade mede a capacidade do átomo de atrair o par de elétrons compartilhado. A energia de remoção de um elétron é a energia de ionização.","s":1},{"d":2,"q":"A molécula de CO2 é apolar principalmente porque:","o":["Tem geometria linear e os dipolos se cancelam","C e O têm a mesma eletronegatividade","Possui apenas ligações simples","Tem massa molar elevada"],"e":"Os dois dipolos C=O têm mesma intensidade e sentidos opostos, então o momento dipolar resultante é zero.","s":1},{"d":1,"q":"No modelo atômico de Rutherford, o átomo possui:","o":["Núcleo pequeno, denso e positivo","Elétrons em órbitas quantizadas","Esfera maciça e indivisível","Carga positiva distribuída uniformemente"],"e":"Rutherford observou que poucas partículas alfa eram desviadas e concluiu que a carga positiva e a massa estão concentradas em um núcleo minúsculo.","s":1},{"d":1,"q":"No modelo de Bohr, os elétrons:","o":["Ocupam níveis com energias quantizadas","Estão fixos no núcleo","São ondas estacionárias em uma rede","Não possuem energia"],"e":"Bohr postulou órbitas estacionárias com energias definidas; ao saltar entre níveis, o elétron absorve ou emite energia em quantidades fixas.","s":1},{"d":3,"q":"Segundo a teoria quântica moderna, o elétron é descrito por:","o":["Orbitais (regiões de probabilidade)","Partículas rígidas em órbitas circulares","Pontos fixos","Partículas sem massa"],"e":"Pelo modelo quântico (Schrödinger, Heisenberg), falamos em orbitais: regiões onde é mais provável encontrar o elétron.","s":1},{"d":2,"q":"Qual destes elementos pertence ao bloco d?","o":["Fe","Na","Mg","Ne"],"e":"O ferro (Fe) é um elemento de transição, com elétrons de valência no subnível 3d. Na e Mg são do bloco s; Ne é do bloco p.","s":1},{"d":1,"q":"Em qual grupo estão os halogênios?","o":["Grupo 17","Grupo 1","Grupo 2","Grupo 18"],"e":"Os halogênios (F, Cl, Br, I, At) ficam no grupo 17 e têm 7 elétrons de valência.","s":1},{"d":1,"q":"Em qual grupo estão os gases nobres?","o":["Grupo 18","Grupo 16","Grupo 1","Grupo 3"],"e":"Os gases nobres (He, Ne, Ar, Kr, Xe, Rn) ficam no grupo 18 e têm a camada de valência completa.","s":1},{"d":3,"q":"Qual composto tem maior tendência a formar ligação de hidrogênio INTRAmolecular?","o":["Ácido salicílico","Benzeno","Cloreto de sódio","Propano"],"e":"No ácido salicílico, o grupo OH fica ao lado do grupo COOH e os dois podem interagir dentro da mesma molécula.","s":1},{"d":1,"q":"Qual molécula forma ligações de hidrogênio INTERmoleculares fortes?","o":["Água","Metano","Tetracloreto de carbono","Dióxido de carbono"],"e":"Na água, o H de uma molécula é atraído pelo O de outra, o que explica seu alto ponto de ebulição.","s":1},{"d":2,"q":"Os elementos de maior caráter metálico estão localizados no:","o":["Canto inferior esquerdo da tabela","Canto superior direito da tabela","Centro do 2º período","Grupo 18"],"e":"O caráter metálico aumenta para baixo nos grupos e para a esquerda nos períodos (ex.: césio e frâncio).","s":1},{"d":3,"q":"Entre Na{^+}, Mg{^2+} e Al{^3+}, qual tem o maior raio iônico?","o":["Na{^+}","Mg{^2+}","Al{^3+}","Os três têm o mesmo raio"],"e":"São isoeletrônicos (10 elétrons). Quanto mais prótons, maior a atração sobre os elétrons e menor o raio: Na{^+} (11 p) > Mg{^2+} (12 p) > Al{^3+} (13 p).","s":1},{"d":1,"q":"Isótopos são átomos que têm:","o":["Mesmo Z e A diferente","Mesmo A e Z diferente","Mesmo número de nêutrons","Mesmo número de elétrons"],"e":"Isótopos são do mesmo elemento (mesmo Z), mas com número de nêutrons, e portanto de massa (A), diferentes.","s":1},{"d":2,"q":"Isóbaros são átomos que têm:","o":["Mesmo A e Z diferente","Mesmo Z e A diferente","Mesmo número de nêutrons","Mesmo número de elétrons"],"e":"Isóbaros têm o mesmo número de massa (A), mas são de elementos diferentes, como C-14 e N-14.","s":1},{"d":1,"q":"Qual é a carga elétrica do nêutron?","o":["0","−1","+1","+2"],"e":"O nêutron não tem carga elétrica.","s":1},{"d":2,"q":"Qual par é formado por espécies isoeletrônicas?","o":["Ne e Na{^+}","Cl e Cl{^-}","H e H{^+}","O e O{^2-}"],"e":"Ne tem 10 elétrons e Na{^+} tem 11 − 1 = 10. Nos outros pares, o número de elétrons é diferente.","s":1},{"d":3,"q":"Entre as camadas do grafite, a interação predominante é:","o":["Forças de London","Ligação covalente","Ligação iônica","Ligação metálica"],"e":"Dentro de cada camada há ligações covalentes; entre as camadas, atuam forças de dispersão fracas.","s":1},{"d":2,"q":"Qual é o ângulo aproximado H–O–H na água?","o":["104,5°","180°","120°","109,5°"],"e":"Os dois pares isolados do oxigênio comprimem o ângulo entre as ligações, de 109,5° para cerca de 104,5°.","s":1},{"d":2,"q":"Qual é o ângulo ideal entre as ligações em uma geometria tetraédrica?","o":["109,5°","120°","90°","104,5°"],"e":"Na geometria tetraédrica ideal (como no CH4), os ângulos são de 109,5°.","s":1},{"d":2,"q":"Qual substância apresenta dipolo-dipolo como interação predominante?","o":["HCl","Cl2","CO2","CH4"],"e":"HCl é polar, mas o H não está ligado a F, O ou N; as demais são apolares.","s":1},{"d":1,"q":"Qual propriedade física é diretamente influenciada pela intensidade das forças intermoleculares?","o":["Ponto de ebulição","Número atômico","Carga nuclear","Número quântico"],"e":"Quanto mais fortes as forças intermoleculares, mais energia é necessária para separar as moléculas, e maior é o ponto de ebulição.","s":1},{"d":3,"q":"Qual destes tem o maior ponto de ebulição: HF, HCl, HBr ou HI?","o":["HF","HI","HBr","HCl"],"e":"O HF forma ligações de hidrogênio. Sem esse efeito, o ponto de ebulição cresceria com a massa (HCl < HBr < HI).","s":1},{"d":1,"q":"Qual é um composto iônico típico?","o":["MgO","CO2","CH4","NH3"],"e":"MgO é formado por Mg{^2+} e O{^2-}, com alto ponto de fusão. Os demais são moleculares.","s":1},{"d":2,"q":"Qual é a polaridade do CCl4?","o":["Apolar","Polar","Depende do solvente","Iônica"],"e":"As ligações C–Cl são polares, mas a geometria tetraédrica simétrica anula os dipolos.","s":1},{"d":3,"q":"Qual é a interação predominante entre moléculas de H2S no estado líquido?","o":["Dipolo-dipolo","Ligação de hidrogênio","Forças de London","Iônica"],"e":"H2S é polar (angular), mas o S não é eletronegativo o suficiente para formar ligação de hidrogênio; predomina o dipolo-dipolo.","s":1},{"d":3,"q":"Qual destes é um elemento de transição interna?","o":["Urânio","Cálcio","Alumínio","Bromo"],"e":"O urânio (Z = 92) é um actinídeo, que preenche o subnível 5f.","s":1},{"d":2,"q":"Qual é a valência (carga do íon) mais comum do alumínio?","o":["+3","+1","+2","+4"],"e":"O alumínio tem 3 elétrons de valência e forma Al{^3+}.","s":1},{"d":1,"q":"Qual é o cátion formado pelo magnésio?","o":["Mg{^2+}","Mg{^+}","Mg{^3+}","Mg{^4+}"],"e":"O magnésio perde 2 elétrons de valência e forma o cátion Mg{^2+}, com configuração de gás nobre.","s":1},{"d":2,"q":"Em qual par a ligação é mais polar?","o":["H–F","H–Cl","H–Br","H–I"],"e":"O flúor é o mais eletronegativo, então a ligação H–F tem a maior diferença de eletronegatividade e a maior polaridade.","s":1},{"d":3,"q":"Qual série está em ordem crescente de eletronegatividade?","o":["Cs < H < O < F","F < O < H < Cs","O < F < H < Cs","H < Cs < O < F"],"e":"Césio (0,8) < hidrogênio (2,2) < oxigênio (3,4) < flúor (4,0).","s":1},{"d":2,"q":"Qual elemento tem configuração de valência [Ne] 3s{^2} 3p{^5}?","o":["Cloro","Argônio","Silício","Fósforo"],"e":"São 17 elétrons, logo Z = 17: cloro, halogênio do 3º período.","s":1},{"d":2,"q":"Qual espécie tem o maior raio: Cl, Cl{^-} ou Cl{^+}?","o":["Cl{^-}","Cl","Cl{^+}","Todas têm o mesmo raio"],"e":"O ânion tem mais elétrons com a mesma carga nuclear: aumenta a repulsão e o raio. O cátion é o menor.","s":1},{"d":2,"q":"A ligação covalente simples da molécula H2 é classificada como:","o":["Sigma (σ)","Pi (π)","Iônica","Metálica"],"e":"A sobreposição frontal de dois orbitais 1s forma uma ligação σ.","s":1},{"d":1,"q":"O número de massa (A) é:","o":["Prótons + nêutrons","Somente elétrons","Somente prótons","Níveis de energia"],"e":"A = Z + N, em que Z é o número de prótons e N é o número de nêutrons.","s":1},{"d":1,"q":"Qual elemento está no 2º período e no grupo 14?","o":["Carbono","Silício","Germânio","Nitrogênio"],"e":"O carbono tem 2 camadas e 4 elétrons de valência. Silício e germânio estão em períodos maiores e o nitrogênio está no grupo 15.","s":1},{"d":1,"q":"Qual grupo tem maior tendência a formar ânions com carga −1?","o":["Halogênios","Alcalinos","Alcalino-terrosos","Gases nobres"],"e":"Os halogênios têm 7 elétrons de valência e ganham 1 elétron, formando X{^-}.","s":1},{"d":3,"q":"Qual destas espécies é paramagnética?","o":["O2","N2","Ne","CCl4"],"e":"O O2 tem dois elétrons desemparelhados em orbitais π* e por isso é atraído por um campo magnético.","s":1},{"d":1,"q":"Qual é o número de oxidação do sódio no NaCl?","o":["+1","−1","0","+2"],"e":"O Na perde 1 elétron e forma Na{^+}, então seu NOX é +1.","s":1},{"d":1,"q":"Qual subnível comporta até 10 elétrons?","o":["d","s","p","f"],"e":"s comporta 2 elétrons, p comporta 6, d comporta 10 e f comporta 14.","s":1},{"d":1,"q":"Qual subnível comporta até 14 elétrons?","o":["f","d","p","s"],"e":"Cada orbital comporta 2 elétrons: 7 × 2 = 14.","s":1},{"d":2,"q":"Isótonos são átomos que têm:","o":["Mesmo número de nêutrons","Mesmo número de prótons","Mesmo número de massa","Mesmo número de elétrons"],"e":"Isótonos têm o mesmo número de nêutrons, mas números atômicos e de massa diferentes.","s":1},{"d":1,"q":"Se um átomo perde elétrons, ele se torna um:","o":["Cátion","Ânion","Isótopo","Radical"],"e":"Ao perder elétrons, sobram prótons, e o átomo adquire carga positiva: cátion.","s":1},{"d":2,"q":"Qual molécula é angular por causa dos pares de elétrons não ligantes do átomo central?","o":["H2O","CO2","BeCl2","BF3"],"e":"O oxigênio da água tem 2 pares isolados, o que dá geometria angular. CO2 e BeCl2 são lineares e BF3 é trigonal plana.","s":1},{"d":1,"q":"Quantos átomos há ao todo em uma molécula de H2O?","o":["3","2","1","4"],"e":"Há 2 átomos de H e 1 de O: 3 átomos no total.","s":1},{"d":2,"q":"Qual destes elementos tem a maior energia de ionização?","o":["Neônio","Sódio","Magnésio","Alumínio"],"e":"O neônio, gás nobre do 2º período, é pequeno e tem camada completa; remover um elétron exige muita energia.","s":1},{"d":3,"q":"Em qual composto a ligação tem maior caráter iônico?","o":["CsF","NaCl","HF","H2O"],"e":"Quanto maior a diferença de eletronegatividade, maior o caráter iônico; Cs e F têm a maior diferença.","s":1},{"d":1,"q":"Qual elemento pertence ao mesmo grupo do oxigênio?","o":["Enxofre","Nitrogênio","Flúor","Sódio"],"e":"O oxigênio e o enxofre estão no grupo 16 e têm 6 elétrons de valência.","s":1},{"d":2,"q":"Qual é a geometria molecular do dióxido de enxofre (SO2)?","o":["Angular","Linear","Tetraédrica","Trigonal plana"],"e":"São 3 regiões eletrônicas no S (2 ligações e 1 par isolado): geometria angular, com ângulo ≈ 119°.","s":1},{"d":2,"q":"Qual é a interação predominante entre moléculas de NH3 no estado líquido?","o":["Ligação de hidrogênio","Forças de London","Iônica","Metálica"],"e":"O H ligado ao N de uma molécula é atraído pelo par isolado do N de outra: ligação de hidrogênio.","s":1},{"d":2,"q":"Qual é a polaridade da molécula de NH3?","o":["Polar","Apolar","Iônica","Nula, por simetria"],"e":"A geometria é piramidal e o par isolado do N cria um dipolo resultante: molécula polar.","s":1},{"d":2,"q":"Qual é o metal alcalino mais reativo entre os listados?","o":["Cs","Li","Na","K"],"e":"O césio tem o maior raio e a menor energia de ionização entre os quatro; perde elétron com mais facilidade.","s":1},{"d":1,"q":"Ao longo de um período, da esquerda para a direita, o raio atômico tende a:","o":["Diminuir","Aumentar","Permanecer constante","Oscilar"],"e":"Mais prótons atraem os elétrons da mesma camada com mais força, então o raio diminui.","s":1},{"d":3,"q":"Uma ligação π surge da:","o":["Sobreposição lateral de orbitais p","Sobreposição frontal de orbitais s","Formação de um mar de elétrons","Troca de nêutrons"],"e":"A ligação π é formada pela sobreposição lateral de orbitais p paralelos; ela é mais fraca que a ligação σ.","s":1},{"d":2,"q":"Qual destas substâncias apresenta somente forças de London?","o":["CCl4","H2O","NH3","HF"],"e":"O CCl4 é apolar; as demais são polares e têm outras interações.","s":1},{"d":2,"q":"Qual destas substâncias tem o maior ponto de fusão típico?","o":["NaCl (rede iônica)","CO2 (molecular apolar)","H2O (molecular polar)","Ar (gás nobre)"],"e":"Sólidos iônicos têm forte atração eletrostática em toda a rede cristalina; o NaCl funde a cerca de 801 °C.","s":1},{"d":2,"q":"Qual destas substâncias conduz corrente elétrica no estado sólido?","o":["Cobre","Cloreto de sódio","Sacarose","Diamante"],"e":"Os metais conduzem no estado sólido por causa dos elétrons livres. O NaCl só conduz fundido ou em solução.","s":1},{"d":1,"q":"Qual é uma propriedade típica dos metais?","o":["Boa condução elétrica","Baixa maleabilidade","Alta eletronegatividade","Quebram-se com facilidade"],"e":"Metais têm elétrons livres, são bons condutores, dúcteis e maleáveis.","s":1},{"d":3,"q":"Qual par de substâncias tem a mesma geometria molecular?","o":["CH4 e SiH4","H2O e CO2","BF3 e NH3","CCl4 e NH3"],"e":"CH4 e SiH4 têm 4 ligações e nenhum par isolado: ambos são tetraédricos.","s":1},{"d":2,"q":"Quais são os orbitais de valência do carbono no estado fundamental?","o":["2s e 2p","1s e 2s","3s e 3p","2p e 3p"],"e":"A configuração 1s² 2s² 2p² mostra que a camada de valência tem os subníveis 2s e 2p.","s":1},{"d":1,"q":"Qual é o símbolo químico do ferro?","o":["Fe","Fr","F","Fi"],"e":"Fe vem de ferrum, nome latino do ferro. F é o flúor e Fr é o frâncio.","s":1},{"d":1,"q":"Quantos elétrons há na camada de valência de um átomo de carbono?","o":["4","2","6","8"],"e":"O carbono pertence ao grupo 14 e sua configuração é 2s{^2} 2p{^2}: tem 4 elétrons de valência.","s":1},{"d":2,"q":"Qual é a geometria molecular do íon amônio (NH{_4}{^+})?","o":["Tetraédrica","Trigonal piramidal","Angular","Quadrada plana"],"e":"No NH{_4}{^+}, o N usa o par isolado da amônia para se ligar ao quarto H. Sem par livre e com 4 ligações, a geometria é tetraédrica (109,5°).","s":1},{"d":2,"q":"Qual é a geometria molecular do PCl{_3}?","o":["Trigonal piramidal","Trigonal plana","Angular","Tetraédrica"],"e":"O P faz 3 ligações e tem 1 par isolado: pirâmide trigonal, como no NH3.","s":1},{"d":3,"q":"Qual é a ordem crescente de ponto de ebulição de CH4, NH3 e H2O?","o":["CH4 < NH3 < H2O","NH3 < CH4 < H2O","H2O < NH3 < CH4","CH4 < H2O < NH3"],"e":"O CH4 é apolar e só tem forças de London. NH3 e H2O fazem ligações de hidrogênio, mas a água faz mais por molécula (2 H e 2 pares isolados) e mais fortes, então ferve a maior temperatura.","s":1},{"d":3,"q":"Quantos elétrons desemparelhados tem o átomo de nitrogênio no estado fundamental (Z = 7)?","o":["3","1","2","5"],"e":"Os três elétrons do subnível 2p ocupam orbitais diferentes, com spins paralelos (regra de Hund): são 3 elétrons desemparelhados.","s":1},{"d":3,"q":"Qual é o número de oxidação do enxofre no ácido sulfúrico (H{_2}SO{_4})?","o":["+6","+4","−2","+2"],"e":"2(+1) + x + 4(−2) = 0, logo x = +6.","s":1},{"d":2,"q":"Qual é a hibridização do átomo de carbono no metano (CH4)?","o":["sp{^3}","sp","sp{^2}","sp{^3}d"],"e":"Um orbital s e três orbitais p se combinam em quatro orbitais sp{^3}, que se orientam em geometria tetraédrica.","s":1},{"d":3,"q":"Entre F{^-}, Na{^+}, Mg{^2+} e O{^2-}, qual tem o menor raio?","o":["Mg{^2+}","Na{^+}","F{^-}","O{^2-}"],"e":"Todos têm 10 elétrons. Mg{^2+} tem 12 prótons, o maior número, e por isso o menor raio. O{^2-}, com apenas 8 prótons, tem o maior.","s":1},{"d":2,"q":"Qual interação mantém unidas as moléculas de CO2 no gelo-seco?","o":["Forças de London","Ligação de hidrogênio","Dipolo-dipolo","Ligação iônica"],"e":"O CO2 é apolar, então o sólido molecular é mantido apenas por forças de London (fracas), e por isso ele sublima com facilidade.","s":1},{"d":3,"q":"Qual é a geometria molecular do SF{_6}?","o":["Octaédrica","Tetraédrica","Bipirâmide trigonal","Quadrada plana"],"e":"Seis regiões de densidade eletrônica, sem par isolado, se afastam ao máximo: octaedro, com ângulos de 90°.","s":1},{"d":1,"q":"Qual vidraria tem forma cilíndrica graduada e é usada para medir volumes de líquidos?","o":["Proveta","Erlenmeyer","Cadinho","Condensador"],"e":"A proveta é um cilindro graduado, próprio para medir volumes com precisão razoável. O erlenmeyer é cônico e o cadinho é de porcelana, para aquecer sólidos.","s":1},{"d":1,"q":"Qual vidraria tem formato cônico, com base larga e gargalo estreito, e é muito usada em titulações?","o":["Erlenmeyer","Proveta","Condensador","Balão volumétrico"],"e":"O erlenmeyer permite agitar a solução sem derramar e é o frasco típico das titulações.","s":1},{"d":1,"q":"Qual equipamento é usado no laboratório para medir a massa de uma substância?","o":["Balança","Bureta","Termômetro","Proveta"],"e":"A balança (analítica ou semianalítica) mede massa. A bureta e a proveta medem volume e o termômetro mede temperatura.","s":1},{"d":1,"q":"O funil de decantação é usado para separar:","o":["Líquidos imiscíveis, como água e óleo","Um sólido de um líquido por filtração","Gases de líquidos por destilação","Dois sólidos por imantação"],"e":"Líquidos que não se misturam formam camadas de densidades diferentes; abre-se a torneira para escoar a mais densa.","s":1},{"d":1,"q":"Qual item de segurança protege os olhos contra respingos de reagentes?","o":["Óculos de proteção","Luvas","Jaleco","Touca"],"e":"Os óculos de proteção evitam lesões oculares. O jaleco protege a roupa e a pele, e as luvas protegem as mãos.","s":1},{"d":1,"q":"Ao diluir um ácido concentrado em água, o procedimento correto é:","o":["Adicionar o ácido lentamente à água","Adicionar a água rapidamente ao ácido","Misturar os dois de uma só vez","Aquecer a água antes de misturar"],"e":"Adicionando o ácido aos poucos à água, o calor liberado se dissipa na grande massa de água, evitando respingos violentos. Regra: primeiro a água, depois o ácido.","s":1},{"d":1,"q":"Qual técnica é adequada para separar areia de água?","o":["Filtração","Destilação fracionada","Sublimação","Cristalização"],"e":"Na filtração, o papel de filtro retém o sólido (areia) e deixa passar o líquido.","s":1},{"d":1,"q":"Qual técnica permite separar limalha de ferro de uma mistura com enxofre em pó?","o":["Separação magnética (imantação)","Filtração","Decantação","Destilação"],"e":"O ferro é atraído por um ímã e o enxofre não, então a separação magnética resolve.","s":1},{"d":1,"q":"O béquer é usado principalmente para:","o":["Dissolver substâncias, misturar e aquecer líquidos","Medir volumes com altíssima precisão","Condensar vapores na destilação","Manter sólidos livres de umidade"],"e":"O béquer é um copo de laboratório para preparar misturas e aquecer líquidos; não é indicado para medir volumes com precisão.","s":1},{"d":1,"q":"O pictograma de uma caveira com ossos cruzados no rótulo de um reagente indica que a substância é:","o":["Tóxica","Inflamável","Corrosiva","Oxidante"],"e":"Esse símbolo indica toxicidade aguda. Inflamável é representado por uma chama, corrosivo por um líquido corroendo e oxidante por uma chama sobre um círculo.","s":1},{"d":2,"q":"Qual vidraria é a mais adequada para preparar uma solução de concentração exata?","o":["Balão volumétrico","Béquer","Erlenmeyer","Proveta"],"e":"O balão volumétrico é calibrado para conter um volume exato quando o menisco encosta no traço; por isso é usado no preparo de soluções de concentração conhecida.","s":1},{"d":2,"q":"Qual é a função da bureta em uma titulação?","o":["Adicionar volumes controlados e medidos de uma solução","Aquecer a mistura reacional","Resfriar os vapores","Filtrar o precipitado"],"e":"A bureta deixa escoar a solução titulante gota a gota, e a leitura da graduação informa o volume gasto.","s":1},{"d":2,"q":"Na destilação simples, qual é a função do condensador?","o":["Resfriar o vapor e transformá-lo em líquido","Aquecer a mistura até a ebulição","Medir a temperatura do vapor","Agitar a mistura"],"e":"O vapor que sobe do balão passa pelo condensador, perde calor e volta ao estado líquido, sendo recolhido como destilado.","s":1},{"d":2,"q":"A destilação simples é indicada para separar:","o":["Sal dissolvido em água","Água e óleo","Areia e limalha de ferro","Dois líquidos miscíveis com pontos de ebulição muito próximos"],"e":"Ao ferver a solução salina, só a água evapora e depois condensa; o sal fica no balão. Para líquidos miscíveis de pontos de ebulição próximos, usa-se a destilação fracionada.","s":1},{"d":2,"q":"Para ler corretamente o volume de água em uma vidraria graduada, deve-se:","o":["Colocar o olho na altura do menisco e ler a parte inferior da curva","Olhar de cima e ler a borda superior do líquido","Olhar de baixo e ler a parte superior da curva","Ler de qualquer ângulo, pois o resultado é o mesmo"],"e":"A água forma menisco côncavo; a leitura correta é feita com o olho no mesmo nível, tomando o ponto mais baixo da curva.","s":1},{"d":2,"q":"O conjunto kitassato com funil de Büchner é usado para:","o":["Filtração a vácuo","Destilação fracionada","Titulação","Preparo de soluções padrão"],"e":"A pressão reduzida acelera a passagem do líquido pelo papel de filtro, tornando a filtração mais rápida.","s":1},{"d":2,"q":"O cadinho de porcelana é usado para:","o":["Aquecer sólidos a altas temperaturas","Medir volumes de líquidos","Armazenar ácidos concentrados","Realizar titulações"],"e":"O cadinho é usado na calcinação e no aquecimento de sólidos em chama forte ou mufla.","s":1},{"d":2,"q":"Qual equipamento é usado para manter substâncias livres de umidade?","o":["Dessecador","Capela de exaustão","Centrífuga","Bureta"],"e":"O dessecador guarda amostras secas ou recém-aquecidas em ambiente sem umidade, com sílica-gel ou outro agente secante.","s":1},{"d":2,"q":"A capela de exaustão do laboratório serve para:","o":["Manipular substâncias voláteis ou tóxicas, removendo seus vapores","Esterilizar a vidraria com vapor","Pesar amostras com alta precisão","Resfriar soluções rapidamente"],"e":"A capela aspira e conduz os gases para fora do ambiente, e por isso é obrigatória ao trabalhar com vapores tóxicos ou irritantes.","s":1},{"d":2,"q":"Se um ácido cair sobre a pele, a primeira atitude correta é:","o":["Lavar a região com água corrente em abundância por vários minutos","Neutralizar com uma base forte","Cobrir com um pano seco e esperar","Aplicar álcool sobre a região"],"e":"Neutralizar com base forte libera calor e pode piorar a lesão. A lavagem prolongada com água remove o ácido; depois, procure atendimento médico.","s":1},{"d":1,"q":"Nos fogos de artifício, cada cor vem de um sal metálico: sódio (amarelo), estrôncio (vermelho) e cobre (azul-esverdeado).\n\nEsse fenômeno pode ser explicado pelo modelo atômico de Bohr porque:","o":["os elétrons recebem energia, passam a níveis mais externos e, ao retornar, emitem luz de comprimento de onda característico","os prótons absorvem calor e mudam de camada","os átomos se transformam em outros elementos durante a explosão","os elétrons são perdidos definitivamente e os cátions formados emitem luz"],"e":"Ao voltar a níveis de menor energia, o elétron emite um fóton cuja cor depende da diferença de energia entre os níveis, que é própria de cada elemento.","s":1},{"d":1,"q":"Ao longo do 3º período, do sódio ao cloro, o raio atômico diminui porque:","o":["a carga nuclear efetiva aumenta, mantendo-se o número de camadas, e os elétrons são mais atraídos","o número de camadas eletrônicas aumenta","os elétrons passam a ocupar subníveis f","a massa atômica diminui"],"e":"No mesmo período há o mesmo número de camadas, mas o número de prótons cresce, atraindo mais fortemente a eletrosfera.","s":1},{"d":2,"q":"A datação por carbono-14 permite estimar a idade de fósseis. A meia-vida do ¹⁴C é de cerca de 5 700 anos.\n\nUm osso apresenta 25% do ¹⁴C encontrado em um organismo vivo. Sua idade aproximada é de:","o":["11 400 anos","8 550 anos","17 100 anos","22 800 anos"],"e":"25% = 1/4 = (1/2)², isto é, duas meias-vidas: 2 × 5 700 = 11 400 anos.","s":3},{"d":1,"q":"Quantos elétrons há no subnível 3d do íon Fe³⁺ (Z = 26)?","o":["5","3","4","6"],"e":"Fe: [Ar] 4s² 3d⁶. Para formar Fe³⁺ saem os 2 elétrons do 4s e 1 do 3d, restando 3d⁵.","s":1},{"d":1,"q":"A ordem crescente da 1ª energia de ionização dos elementos Na, Mg e Al é:","o":["Na < Al < Mg","Na < Mg < Al","Al < Na < Mg","Mg < Al < Na"],"e":"Na (496 kJ/mol) < Al (577) < Mg (738). O alumínio perde mais facilmente o elétron do subnível 3p, que é mais energético e menos penetrante que o 3s do magnésio.","s":1},{"d":3,"q":"Atente para as afirmações a seguir.\nI. Isótopos de um mesmo elemento têm o mesmo número de nêutrons.\nII. O raio de um cátion é menor que o do átomo neutro correspondente.\nIII. A primeira energia de ionização do sódio é menor que a do cloro.\n\nEstá correto o que se afirma em:","o":["II e III apenas","I e II apenas","I e III apenas","I, II e III"],"e":"I é falsa: isótopos têm o mesmo número de prótons e diferem nos nêutrons. II é verdadeira (menos elétrons e menos repulsão). III é verdadeira: o Na perde elétron com facilidade.","s":1},{"d":1,"q":"No inverno, lagos de regiões muito frias congelam só na superfície, preservando a vida na água líquida abaixo do gelo.\n\nO gelo é menos denso que a água líquida porque:","o":["as ligações de hidrogênio formam no gelo uma estrutura hexagonal aberta, com espaços vazios","as moléculas de água se aproximam mais ao congelar","o gelo tem menos moléculas em cada mol","a massa de cada molécula diminui no estado sólido"],"e":"No gelo cada molécula faz quatro ligações de hidrogênio em arranjo regular e aberto, ocupando maior volume que na água líquida.","s":1},{"d":1,"q":"Sabões e detergentes têm moléculas com uma extremidade polar e outra apolar (cadeia carbônica longa).\n\nNa remoção de gordura, a parte apolar da molécula:","o":["interage com a gordura e a parte polar fica voltada para a água, formando micelas que são removidas","interage com a água por ligações de hidrogênio","reage com a gordura formando sal","evapora com a gordura durante o enxágue"],"e":"Semelhante dissolve semelhante: a cauda apolar se liga à gordura (apolar) e a cabeça polar interage com a água, formando micelas.","s":1},{"d":1,"q":"O sal de cozinha sólido não conduz eletricidade, mas a salmoura (solução aquosa de NaCl) conduz.\n\nIsso ocorre porque, na salmoura:","o":["há íons Na⁺ e Cl⁻ livres, capazes de transportar carga","os elétrons da ligação covalente ficam livres","a água reage com o sódio formando sódio metálico","o NaCl se converte em cloro gasoso"],"e":"Compostos iônicos só conduzem quando os íons ficam livres, o que ocorre por dissociação em água ou por fusão.","s":1},{"d":2,"q":"Qual das moléculas a seguir é apolar, embora tenha ligações polares?","o":["CO₂","H₂O","NH₃","HCl"],"e":"No CO₂ (linear) os dois dipolos C=O têm mesmo módulo e sentidos opostos: o dipolo resultante é nulo.","s":1},{"d":1,"q":"A ordem crescente de ponto de ebulição das substâncias CH₄, HCl e H₂O é:","o":["CH₄ < HCl < H₂O","HCl < CH₄ < H₂O","H₂O < HCl < CH₄","CH₄ < H₂O < HCl"],"e":"CH₄ (apolar, dipolo induzido) < HCl (dipolo-dipolo) < H₂O (ligações de hidrogênio).","s":1},{"d":3,"q":"Atente para as afirmações a seguir.\nI. A molécula de NH₃ tem geometria piramidal.\nII. A molécula de CO₂ é apolar, embora tenha ligações polares.\nIII. Entre as moléculas de HF ocorrem ligações de hidrogênio.\n\nEstá correto o que se afirma em:","o":["I, II e III","I e II apenas","I e III apenas","II e III apenas"],"e":"As três são verdadeiras: NH₃ tem 3 pares ligantes e 1 isolado; CO₂ é linear; H ligado a F forma ligação de hidrogênio.","s":1},{"d":1,"q":"Muitos antiácidos contêm hidróxido de magnésio, Mg(OH)₂, para aliviar a azia causada pelo excesso de HCl no estômago.\n\nA ação desse antiácido corresponde a uma reação de:","o":["neutralização: Mg(OH)₂ + 2 HCl → MgCl₂ + 2 H₂O","oxidação do ácido a cloro gasoso","decomposição térmica do hidróxido","síntese de amônia"],"e":"Base + ácido → sal + água. O Mg(OH)₂ consome o H⁺ em excesso, elevando o pH do estômago.","s":1},{"d":1,"q":"Na construção civil, a cal virgem (CaO) é misturada à água para produzir a cal hidratada, usada em argamassas.\n\nA equação dessa reação e a classificação do CaO são:","o":["CaO + H₂O → Ca(OH)₂; óxido básico","CaO + H₂O → H₂CaO₂; óxido ácido","CaO + 2 H₂O → Ca(OH)₂ + H₂O₂; óxido neutro","CaO + H₂ → Ca + H₂O; óxido anfótero"],"e":"Óxido de metal alcalino-terroso reage com água formando base: é um óxido básico.","s":1},{"d":2,"q":"Uma lâmina de zinco é mergulhada em solução aquosa de CuSO₄ (azul). Depois de algum tempo, a lâmina fica recoberta por cobre metálico e a solução perde a cor azul.\n\nEsse resultado indica que:","o":["o zinco é mais reativo e desloca o cobre: Zn + CuSO₄ → ZnSO₄ + Cu","o cobre é mais reativo que o zinco","o sulfato de cobre se decompõe com o calor","ocorreu neutralização do sal"],"e":"Um metal mais reativo desloca o menos reativo de seus sais: o Zn oxida e o Cu²⁺ é reduzido.","s":1},{"d":1,"q":"A alternativa que apresenta, respectivamente, um óxido ácido, um sal e uma base é:","o":["CO₂, NaCl, NaOH","CaO, HCl, NaCl","SO₂, NaOH, KCl","Na₂O, CaCO₃, H₂SO₄"],"e":"CO₂ é óxido ácido, NaCl é sal e NaOH é base. Em B, CaO é básico; em C, a ordem sal/base está invertida; em D, H₂SO₄ é ácido.","s":1},{"d":2,"q":"Na equação Al + H₂SO₄ → Al₂(SO₄)₃ + H₂, após o balanceamento com os menores coeficientes inteiros, a soma dos coeficientes é:","o":["9","7","8","10"],"e":"2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂ → 2 + 3 + 1 + 3 = 9.","s":1},{"d":3,"q":"Atente para as afirmações a seguir.\nI. O NaOH é uma base forte.\nII. O CO₂ é um óxido básico.\nIII. O HCl, em água, ioniza liberando íons H⁺ (H₃O⁺).\n\nEstá correto o que se afirma em:","o":["I e III apenas","I e II apenas","II e III apenas","I, II e III"],"e":"II é falsa: o CO₂ reage com água formando H₂CO₃ e com bases; é óxido ácido.","s":1},{"d":2,"q":"A cal virgem é obtida pela decomposição térmica do calcário: CaCO₃ → CaO + CO₂.\n\nPartindo de 200 kg de calcário com 80% de pureza e rendimento de 100%, a massa de CaO obtida é de: (M: CaCO₃ = 100 g/mol; CaO = 56 g/mol)","o":["89,6 kg","44,8 kg","112 kg","160 kg"],"e":"Massa pura = 0,8 × 200 = 160 kg → 1 600 mol de CaCO₃ → 1 600 mol de CaO × 56 g/mol = 89,6 kg.","s":2},{"d":2,"q":"Na síntese de Haber-Bosch, ocorre a reação N₂ + 3 H₂ → 2 NH₃.\n\nMisturando 28 g de N₂ com 3 g de H₂, a massa máxima de NH₃ que pode ser obtida é: (N = 14; H = 1)","o":["17 g","8,5 g","31 g","34 g"],"e":"n(N₂) = 1 mol; n(H₂) = 1,5 mol. Para 1 mol de N₂ seriam necessários 3 mol de H₂: o H₂ é o limitante. 1,5 mol de H₂ → 1 mol de NH₃ = 17 g.","s":2},{"d":2,"q":"Uma indústria produz acetato de etila (88 g/mol) a partir de 60 g de ácido acético (60 g/mol), com excesso de etanol.\n\nSe foram obtidos 61,6 g do éster, o rendimento da reação foi de:","o":["70%","60%","80%","90%"],"e":"60 g = 1 mol de ácido → 1 mol de éster = 88 g (teórico). Rendimento = 61,6 ÷ 88 = 0,70 = 70%.","s":2},{"d":2,"q":"O número de moléculas existentes em 9 g de água (M = 18 g/mol; N_A = 6×10²³ mol⁻¹) é:","o":["3×10²³","1,5×10²³","6×10²³","9×10²³"],"e":"n = 9 ÷ 18 = 0,5 mol → 0,5 × 6×10²³ = 3×10²³ moléculas.","s":2},{"d":2,"q":"Na combustão completa de 2 mol de etanol (C₂H₅OH), o número de mol de O₂ consumidos é:","o":["6","3","4","9"],"e":"C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O. Para 2 mol de etanol: 2 × 3 = 6 mol de O₂.","s":2},{"d":3,"q":"Atente para as afirmações a seguir.\nI. 1 mol de qualquer substância contém 6,02×10²³ entidades.\nII. A massa molar do CO₂ é 44 g/mol (C = 12; O = 16).\nIII. 22 g de CO₂ correspondem a 1 mol de CO₂.\n\nEstá correto o que se afirma em:","o":["I e II apenas","I e III apenas","II e III apenas","I, II e III"],"e":"III é falsa: 22 g ÷ 44 g/mol = 0,5 mol.","s":2},{"d":2,"q":"Recomenda-se calibrar os pneus com eles frios, pois a temperatura do ar interno aumenta após rodar.\n\nUm pneu calibrado a 27 °C com 30 psi aquece a 57 °C, mantendo o volume. A pressão passa a ser de aproximadamente:","o":["33 psi","15 psi","30 psi","63 psi"],"e":"V constante: P₁/T₁ = P₂/T₂, com T em kelvin: 30/300 = P₂/330 → P₂ = 33 psi.","s":2},{"d":1,"q":"Balões de festa cheios de gás hélio sobem, enquanto os cheios de ar expirado descem.\n\nIsso ocorre porque o hélio:","o":["tem massa molar menor que a do ar e, portanto, menor densidade","está mais quente que o ar","está a maior pressão que o ar","reage com o oxigênio do ar"],"e":"A densidade de um gás, à mesma P e T, é proporcional à massa molar: He (4 g/mol) é menos denso que o ar (≈ 29 g/mol).","s":2},{"d":2,"q":"Cilindros de mergulho contêm misturas gasosas.\n\nUm cilindro contém 2 mol de O₂ e 3 mol de N₂ à pressão total de 5 atm. A pressão parcial do O₂ é:","o":["2 atm","1 atm","3 atm","5 atm"],"e":"x(O₂) = 2/5 = 0,4. pO₂ = 0,4 × 5 = 2 atm.","s":2},{"d":2,"q":"O volume ocupado por 11 g de CO₂ (M = 44 g/mol) nas CNTP é:","o":["5,6 L","2,8 L","11,2 L","22,4 L"],"e":"n = 11 ÷ 44 = 0,25 mol → 0,25 × 22,4 = 5,6 L.","s":2},{"d":2,"q":"Um gás ideal ocupa 2 L a 1 atm. Comprimido isotermicamente até 0,5 L, sua pressão passa a ser:","o":["4 atm","0,25 atm","2 atm","8 atm"],"e":"Boyle: P₁V₁ = P₂V₂ → 1 × 2 = P₂ × 0,5 → P₂ = 4 atm.","s":2},{"d":3,"q":"Atente para as afirmações a seguir.\nI. Nas CNTP, 1 mol de gás ideal ocupa 22,4 L.\nII. Em transformação isotérmica, a pressão é diretamente proporcional ao volume.\nIII. Com volume constante, a pressão de um gás é proporcional à temperatura absoluta.\n\nEstá correto o que se afirma em:","o":["I e III apenas","I e II apenas","II e III apenas","I, II e III"],"e":"II é falsa: a T constante, P e V são inversamente proporcionais (lei de Boyle).","s":2},{"d":2,"q":"O soro fisiológico é uma solução aquosa de NaCl a 0,9% (m/v).\n\nA massa de sal necessária para preparar 500 mL de soro é:","o":["4,5 g","0,9 g","9 g","45 g"],"e":"0,9% m/v = 0,9 g em 100 mL. Em 500 mL: 5 × 0,9 = 4,5 g.","s":2},{"d":1,"q":"Ao temperar a salada com sal e deixá-la algum tempo, as folhas de alface murcham.\n\nEsse fenômeno é explicado por:","o":["osmose: a água sai das células para o meio externo mais concentrado","dissolução da celulose pelo sal","reação entre o sal e o amido","difusão do sal para dentro, tornando a célula mais rígida"],"e":"O meio externo salgado é hipertônico: a água atravessa a membrana semipermeável para o lado mais concentrado.","s":2},{"d":2,"q":"Um técnico dilui 200 mL de solução de HCl 0,5 mol/L até completar 1 L.\n\nA concentração final da solução é:","o":["0,1 mol/L","0,05 mol/L","0,25 mol/L","2,5 mol/L"],"e":"M₁V₁ = M₂V₂ → 0,5 × 200 = M₂ × 1 000 → M₂ = 0,1 mol/L.","s":2},{"d":2,"q":"A concentração molar de uma solução preparada com 20 g de NaOH (M = 40 g/mol) em 500 mL de solução é:","o":["1 mol/L","0,5 mol/L","2 mol/L","4 mol/L"],"e":"n = 20 ÷ 40 = 0,5 mol; V = 0,5 L → M = 1 mol/L.","s":2},{"d":1,"q":"Entre as soluções aquosas de mesma concentração (0,1 mol/L) a seguir, a que apresenta maior temperatura de ebulição é a de:","o":["CaCl₂","glicose","sacarose","NaCl"],"e":"O efeito coligativo depende do número de partículas: CaCl₂ gera 3 íons por fórmula, NaCl gera 2 e os açúcares não se dissociam.","s":2},{"d":3,"q":"Atente para as afirmações a seguir.\nI. Diluir uma solução diminui a concentração molar do soluto.\nII. Soluções de não eletrólitos têm maior efeito coligativo que as de eletrólitos de mesma molaridade.\nIII. A adição de soluto não volátil diminui a pressão de vapor do solvente.\n\nEstá correto o que se afirma em:","o":["I e III apenas","I e II apenas","II e III apenas","I, II e III"],"e":"II é falsa: o eletrólito libera mais partículas e tem efeito coligativo maior.","s":2},{"d":1,"q":"As bolsas de compressa fria instantânea contêm nitrato de amônio, que, ao se dissolver em água, resfria o recipiente.\n\nA dissolução do nitrato de amônio é um processo:","o":["endotérmico, com ΔH > 0, que absorve calor do ambiente","isotérmico, sem troca de energia","exotérmico, pois o sistema libera calor","de combustão"],"e":"O sal retira calor da vizinhança (a bolsa esfria): ΔH > 0.","s":2},{"d":2,"q":"A combustão completa de 1 mol de etanol (46 g/mol) libera 1 368 kJ.\n\nA energia liberada na queima de 23 g de etanol é de:","o":["684 kJ","1 368 kJ","2 736 kJ","31 464 kJ"],"e":"23 g = 0,5 mol → 0,5 × 1 368 = 684 kJ.","s":2},{"d":2,"q":"Energias de ligação (kJ/mol): H–H = 436; Cl–Cl = 243; H–Cl = 431.\n\nO ΔH da reação H₂ + Cl₂ → 2 HCl é:","o":["−183 kJ","−862 kJ","+183 kJ","+1 541 kJ"],"e":"Quebra: 436 + 243 = 679 kJ (absorve). Formação: 2 × 431 = 862 kJ (libera). ΔH = 679 − 862 = −183 kJ.","s":2},{"d":2,"q":"Dados: C(grafite) + O₂ → CO₂, ΔH = −394 kJ; CO + ½ O₂ → CO₂, ΔH = −283 kJ.\n\nO ΔH da reação C(grafite) + ½ O₂ → CO é:","o":["−111 kJ","−677 kJ","+111 kJ","−394 kJ"],"e":"Pela lei de Hess: a 1ª equação mais a inversa da 2ª: −394 + 283 = −111 kJ.","s":2},{"d":2,"q":"Entalpias de formação (kJ/mol): CH₄ = −75; CO₂ = −394; H₂O(l) = −286.\n\nO ΔH da combustão CH₄ + 2 O₂ → CO₂ + 2 H₂O(l) é:","o":["−891 kJ","−1 041 kJ","−966 kJ","+891 kJ"],"e":"ΔH = [−394 + 2(−286)] − [−75 + 0] = −966 + 75 = −891 kJ.","s":2},{"d":3,"q":"Atente para as afirmações a seguir.\nI. Em uma reação exotérmica, ΔH é negativo.\nII. A quebra de ligações libera energia.\nIII. Segundo a lei de Hess, o ΔH de uma reação depende apenas dos estados inicial e final.\n\nEstá correto o que se afirma em:","o":["I e III apenas","I e II apenas","II e III apenas","I, II e III"],"e":"II é falsa: quebrar ligações absorve energia; formar ligações libera.","s":2},{"d":1,"q":"A conservação de alimentos sob refrigeração retarda a deterioração.\n\nEsse efeito se deve a:","o":["menor energia cinética das moléculas, o que diminui a frequência de colisões efetivas e a velocidade das reações","aumento da energia de ativação das reações","eliminação total dos microrganismos","presença de catalisadores no ar frio"],"e":"A temperatura menor reduz a fração de colisões com energia ≥ Ea e a velocidade da reação.","s":2},{"d":1,"q":"Os catalisadores dos escapamentos de automóveis convertem CO e NOₓ em CO₂ e N₂.\n\nO papel de um catalisador em uma reação é:","o":["oferecer um caminho de menor energia de ativação, sem ser consumido","aumentar o ΔH da reação","deslocar o equilíbrio para os produtos","aumentar a temperatura do sistema"],"e":"O catalisador acelera a reação ao reduzir a energia de ativação e se regenera ao final; não altera ΔH nem o equilíbrio.","s":2},{"d":1,"q":"A decomposição do pentóxido de dinitrogênio ocorre segundo 2 N₂O₅ → 4 NO₂ + O₂.\n\nSe o O₂ se forma a 0,5 mol/(L·min), o N₂O₅ é consumido a:","o":["1,0 mol/(L·min)","0,25 mol/(L·min)","2,0 mol/(L·min)","4,0 mol/(L·min)"],"e":"As velocidades se relacionam pelos coeficientes: 2 mol de N₂O₅ consumidos para 1 mol de O₂ formado → o dobro, 1,0 mol/(L·min).","s":2},{"d":1,"q":"Um comprimido efervescente dissolve-se mais rápido em água quando está em pó do que inteiro porque o pó apresenta:","o":["maior superfície de contato","maior energia de ativação","menor temperatura","presença de inibidor"],"e":"Triturar aumenta a superfície exposta e, assim, a frequência de colisões entre os reagentes.","s":2},{"d":2,"q":"Para a reação A + B → produtos, a lei de velocidade é v = k·[A]²·[B].\n\nDobrando-se as concentrações de A e de B, a velocidade da reação fica multiplicada por:","o":["8","2","4","6"],"e":"v' = k·(2[A])²·(2[B]) = 4 × 2 × v = 8v.","s":2},{"d":3,"q":"Atente para as afirmações a seguir.\nI. Um catalisador diminui a energia de ativação da reação.\nII. Aumentar a temperatura aumenta a velocidade de uma reação.\nIII. Um catalisador desloca o equilíbrio no sentido dos produtos.\n\nEstá correto o que se afirma em:","o":["I e II apenas","I e III apenas","II e III apenas","I, II e III"],"e":"III é falsa: o catalisador acelera igualmente os dois sentidos e não altera o equilíbrio.","s":2},{"d":1,"q":"Ao abrir uma garrafa de refrigerante, observa-se a liberação de gás. O equilíbrio presente é CO₂(g) + H₂O(l) ⇌ H₂CO₃(aq).\n\nA liberação ocorre porque, com a abertura, a pressão diminui e o equilíbrio:","o":["desloca-se para a esquerda, liberando CO₂","não se altera","é destruído definitivamente","tem sua constante alterada pela pressão"],"e":"Segundo Le Chatelier, a queda de pressão favorece o lado de maior quantidade de gás (esquerda).","s":2},{"d":1,"q":"A barrilha (Na₂CO₃) é usada para elevar o pH da água de piscinas.\n\nA solução aquosa de Na₂CO₃ é básica porque:","o":["o íon CO₃²⁻ sofre hidrólise: CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻","o íon Na⁺ libera OH⁻","o sal reage com o oxigênio","a água se decompõe em H₂ e O₂"],"e":"Sal de ácido fraco (H₂CO₃) e base forte (NaOH): o ânion hidrolisa e libera OH⁻.","s":2},{"d":2,"q":"A chuva normal tem pH próximo de 5,6, enquanto certas chuvas ácidas têm pH próximo de 3,6.\n\nA chuva ácida citada tem, em relação à normal, uma concentração de H⁺ cerca de:","o":["100 vezes maior","2 vezes maior","10 vezes maior","20 vezes maior"],"e":"Diferença de 2 unidades de pH → 10² = 100 vezes mais H⁺.","s":2},{"d":2,"q":"O pH de uma solução aquosa de HCl 0,01 mol/L é:","o":["2","1","3","12"],"e":"HCl é ácido forte: [H⁺] = 10⁻² mol/L → pH = 2.","s":2},{"d":2,"q":"Para o equilíbrio N₂(g) + 3 H₂(g) ⇌ 2 NH₃(g), a expressão da constante Kc é:","o":["[NH₃]² ÷ ([N₂]·[H₂]³)","[NH₃] ÷ ([N₂]·[H₂])","([N₂]·[H₂]³) ÷ [NH₃]²","[NH₃]² ÷ ([N₂]·[H₂])"],"e":"Kc = [produtos]^coef ÷ [reagentes]^coef: [NH₃]² ÷ ([N₂][H₂]³).","s":2},{"d":3,"q":"Atente para as afirmações a seguir.\nI. Sólidos puros não aparecem na expressão de Kc.\nII. O catalisador altera o valor de Kc.\nIII. Aumentar a temperatura favorece o sentido endotérmico da reação.\n\nEstá correto o que se afirma em:","o":["I e III apenas","I e II apenas","II e III apenas","I, II e III"],"e":"II é falsa: o catalisador não altera Kc; só a temperatura altera a constante.","s":2},{"d":1,"q":"Na pilha de Daniell, uma lâmina de zinco em solução de ZnSO₄ e outra de cobre em CuSO₄ são ligadas por um fio e por uma ponte salina.\n\nPode-se afirmar que:","o":["o zinco sofre oxidação (ânodo) e os elétrons fluem do zinco para o cobre pelo fio","os elétrons fluem do cobre para o zinco","a lâmina de zinco aumenta de massa","a ponte salina conduz elétrons"],"e":"Zn → Zn²⁺ + 2 e⁻ (oxidação, ânodo, polo negativo); Cu²⁺ + 2 e⁻ → Cu (redução, cátodo). A ponte salina move íons, não elétrons.","s":3},{"d":1,"q":"Calhas de ferro recobertas com zinco resistem mais à corrosão, mesmo quando a camada de zinco é riscada.\n\nIsso ocorre porque o zinco:","o":["tem maior tendência a se oxidar que o ferro, atuando como metal de sacrifício","é mais nobre que o ferro","forma uma camada de óxido de ferro","reduz o ferro a Fe³⁺"],"e":"Como o Zn tem menor potencial de redução que o Fe, ele oxida primeiro e protege o ferro.","s":3},{"d":2,"q":"Na galvanoplastia, uma corrente de 2 A circula por 965 s em uma solução de Cu²⁺ (Cu = 63,5 g/mol; 1 F = 96 500 C/mol de elétrons).\n\nA massa de cobre depositada é de aproximadamente:","o":["0,635 g","0,0635 g","1,27 g","6,35 g"],"e":"Q = i·t = 2 × 965 = 1 930 C = 0,02 mol de e⁻. Cu²⁺ + 2 e⁻ → Cu: 0,01 mol × 63,5 = 0,635 g.","s":3},{"d":2,"q":"Dados: E°(Zn²⁺/Zn) = −0,76 V; E°(Cu²⁺/Cu) = +0,34 V.\n\nA diferença de potencial (ΔE°) da pilha Zn/Cu é:","o":["1,10 V","0,42 V","−1,10 V","0,76 V"],"e":"ΔE° = E°cátodo − E°ânodo = 0,34 − (−0,76) = 1,10 V.","s":3},{"d":1,"q":"Na eletrólise ígnea do cloreto de sódio (NaCl fundido), os produtos formados no cátodo e no ânodo são, respectivamente:","o":["Na e Cl₂","Cl₂ e Na","H₂ e Cl₂","NaOH e H₂"],"e":"Cátodo (redução): Na⁺ + e⁻ → Na. Ânodo (oxidação): 2 Cl⁻ → Cl₂ + 2 e⁻.","s":3},{"d":3,"q":"Atente para as afirmações a seguir.\nI. No ânodo ocorre sempre oxidação.\nII. Em uma pilha, o cátodo é o polo positivo.\nIII. A eletrólise é um processo não espontâneo.\n\nEstá correto o que se afirma em:","o":["I, II e III","I e II apenas","I e III apenas","II e III apenas"],"e":"As três são verdadeiras.","s":3},{"d":1,"q":"A vanilina, responsável pelo aroma de baunilha, tem anel aromático, uma hidroxila ligada ao anel, um grupo –OCH₃ e um grupo –CHO.\n\nAs funções orgânicas presentes na vanilina são:","o":["fenol, éter e aldeído","álcool, éter e cetona","fenol, éster e ácido carboxílico","álcool, aldeído e amina"],"e":"–OH no anel aromático: fenol; –OCH₃: éter; –CHO: aldeído.","s":3},{"d":1,"q":"O sabão tradicional é obtido pela reação de gordura (triglicerídeo) com solução de NaOH.\n\nEsse processo é chamado de:","o":["saponificação, formando sal de ácido graxo (sabão) e glicerol","esterificação, formando éster e água","hidrogenação, formando alcano","combustão, formando CO₂"],"e":"Hidrólise básica de ésteres: triglicerídeo + 3 NaOH → 3 sabão (sal de ácido graxo) + glicerol.","s":3},{"d":1,"q":"O aroma de muitas frutas vem de ésteres. O acetato de etila (etanoato de etila) é usado como aromatizante.\n\nEsse éster é obtido pela reação entre:","o":["ácido etanoico e etanol","etanol e etanol","ácido metanoico e metanol","etano e ácido acético"],"e":"Esterificação: ácido carboxílico + álcool → éster + água. O acetato de etila vem do ácido acético (etanoico) e do etanol.","s":3},{"d":1,"q":"O número de isômeros estruturais de fórmula molecular C₄H₁₀ é:","o":["2","1","3","4"],"e":"Butano (cadeia normal) e metilpropano (ramificado): 2 isômeros.","s":3},{"d":1,"q":"O nome oficial (IUPAC) do composto CH₃–CH(CH₃)–CH₂–CH₃ é:","o":["2-metilbutano","3-metilbutano","pentano","2-metilpropano"],"e":"A cadeia principal tem 4 carbonos (butano), com um metil no carbono 2 (numeração pela menor posição): 2-metilbutano.","s":3},{"d":1,"q":"A reação CH₂=CH₂ + Br₂ → CH₂Br–CH₂Br ocorre em condições brandas.\n\nEssa reação é classificada como:","o":["adição","substituição","eliminação","esterificação"],"e":"A dupla ligação se rompe e os átomos de bromo se ligam aos carbonos: adição.","s":3},{"d":3,"q":"Atente para as afirmações a seguir.\nI. O etanol é um álcool.\nII. A propanona é um aldeído.\nIII. O CH₃COOH é um ácido carboxílico.\n\nEstá correto o que se afirma em:","o":["I e III apenas","I e II apenas","II e III apenas","I, II e III"],"e":"II é falsa: a propanona é uma cetona (C=O entre dois carbonos).","s":3},{"d":1,"q":"Em regiões industriais, estátuas de mármore (CaCO₃) são corroídas e lagos perdem peixes.\n\nOs principais responsáveis por esse problema são:","o":["SO₂ e NOₓ, que formam H₂SO₄ e HNO₃ na atmosfera","CO e O₃, que formam ácido carbônico","CFCs, que destroem o ozônio","CH₄ e H₂, de origem natural"],"e":"Óxidos de enxofre e de nitrogênio reagem com a água e formam ácidos fortes, que acidificam a chuva e atacam o carbonato.","s":3},{"d":1,"q":"O buraco na camada de ozônio é atribuído, em grande parte, aos CFCs, usados antigamente em geladeiras e aerossóis.\n\nOs CFCs destroem o ozônio porque:","o":["a radiação UV libera átomos de Cl, que catalisam a conversão de O₃ em O₂","absorvem o O₃ e o transformam em CO₂","reagem com o O₂ formando mais O₃","são consumidos nas reações, sem se regenerar"],"e":"Cl• + O₃ → ClO• + O₂; ClO• + O → Cl• + O₂. O cloro se regenera e destrói milhares de moléculas de O₃.","s":3},{"d":1,"q":"O lançamento de esgoto doméstico em um rio provoca morte de peixes, mesmo sem substâncias tóxicas no esgoto.\n\nA causa principal é:","o":["a decomposição da matéria orgânica por bactérias, que consome o O₂ da água (aumento da DBO)","o aumento do oxigênio dissolvido","o excesso de luz solar","a evaporação da água do rio"],"e":"Bactérias aeróbias degradam a matéria orgânica consumindo O₂ dissolvido. Com baixo OD, os peixes morrem.","s":3},{"d":1,"q":"Entre os pares de gases a seguir, aquele que contribui para o efeito estufa é:","o":["CO₂ e CH₄","N₂ e O₂","He e Ar","H₂ e Ne"],"e":"CO₂ e CH₄ absorvem radiação infravermelha. N₂ e O₂ (diatômicas homonucleares) e os gases nobres não absorvem.","s":3},{"d":1,"q":"A eutrofização de lagos e rios é causada principalmente pelo excesso de:","o":["nitrogênio e fósforo","oxigênio dissolvido","metais pesados","cloro"],"e":"Nutrientes (N e P) de esgoto e fertilizantes estimulam o crescimento de algas, e a decomposição delas consome o O₂.","s":3},{"d":2,"q":"O polietileno é um dos plásticos mais usados em sacolas e embalagens.\n\nEle é obtido por polimerização de adição do:","o":["eteno","metano","benzeno","propano"],"e":"n CH₂=CH₂ → [–CH₂–CH₂–]ₙ: o monômero é o eteno (etileno).","s":3},{"d":3,"q":"Atente para as afirmações a seguir.\nI. O CO₂ contribui para o efeito estufa.\nII. O SO₂ é um dos causadores da chuva ácida.\nIII. Os CFCs são a principal causa da eutrofização.\n\nEstá correto o que se afirma em:","o":["I e II apenas","I e III apenas","II e III apenas","I, II e III"],"e":"III é falsa: CFCs destroem o ozônio estratosférico; eutrofização vem do excesso de nutrientes.","s":3},{"d":2,"q":"O ácido salicílico, matéria-prima da aspirina, tem uma hidroxila ligada diretamente a um anel aromático e um grupo –COOH também ligado ao anel.\n\nAs funções orgânicas presentes no ácido salicílico são:","o":["fenol e ácido carboxílico","álcool e éster","fenol e éster","álcool e ácido carboxílico"],"e":"–OH ligado ao anel aromático caracteriza o fenol; –COOH é o grupo do ácido carboxílico.","s":3},{"d":1,"q":"O leite azedo contém ácido lático (ácido 2-hidroxipropanoico), CH₃–CH(OH)–COOH, produzido por bactérias.\n\nO carbono 2 dessa molécula é ligado a H, OH, CH₃ e COOH. Isso faz com que o ácido lático apresente:","o":["isomeria óptica, com um par de enantiômeros (2 isômeros ativos)","isomeria de cadeia, com 2 isômeros","isomeria geométrica cis-trans","isomeria de função com um éster, apenas"],"e":"Um carbono com quatro ligantes diferentes é quiral e origina um par de enantiômeros (isomeria óptica).","s":3},{"d":1,"q":"O biodiesel é produzido pela reação de um óleo vegetal (triglicerídeo) com metanol ou etanol, na presença de catalisador.\n\nNessa transesterificação, os produtos formados são:","o":["ésteres de ácidos graxos (biodiesel) e glicerol","ácidos graxos e etanal","alcanos e água","sabão e dióxido de carbono"],"e":"Triglicerídeo + 3 álcool → 3 ésteres de ácidos graxos (biodiesel) + glicerol.","s":3},{"d":2,"q":"O PET das garrafas de refrigerante é um poliéster obtido pela reação entre o ácido tereftálico e o etilenoglicol, com liberação de água a cada ligação éster formada.\n\nEsse processo de formação do polímero é uma polimerização de:","o":["condensação","adição","craqueamento","combustão"],"e":"Quando os monômeros se unem liberando uma molécula pequena (aqui, a água), a polimerização é de condensação.","s":3},{"d":2,"q":"No fígado, o etanol ingerido é oxidado a etanal (acetaldeído), substância responsável por parte do mal-estar da ressaca, e depois a ácido acético.\n\nAs funções orgânicas do etanal e do ácido acético são, respectivamente:","o":["aldeído e ácido carboxílico","cetona e éster","álcool e aldeído","aldeído e éster"],"e":"Etanal tem o grupo –CHO (aldeído); ácido acético tem –COOH (ácido carboxílico).","s":3},{"d":2,"q":"A octanagem da gasolina é medida em relação ao isoctano, hidrocarboneto ramificado de nome oficial 2,2,4-trimetilpentano.\n\nA fórmula molecular do isoctano é:","o":["C₈H₁₈","C₅H₁₂","C₈H₁₆","C₁₀H₂₂"],"e":"Pentano (5 C) + 3 metilas = 8 C. Alcano saturado: CₙH₂ₙ₊₂ = C₈H₁₈.","s":3},{"d":3,"q":"O ácido oleico, do azeite, tem a dupla ligação com os hidrogênios do mesmo lado (cis). Na gordura trans, de alguns alimentos industrializados, a dupla tem os hidrogênios em lados opostos (ácido elaídico).\n\nA relação entre o ácido oleico e o ácido elaídico é de isomeria:","o":["geométrica (cis-trans)","de posição","de função","óptica"],"e":"Mesma fórmula e mesma ordem dos átomos, mas arranjo diferente em torno da dupla: isomeria geométrica.","s":3},{"d":3,"q":"A margarina é obtida do óleo vegetal líquido por hidrogenação catalítica, reação em que H₂ é adicionado às duplas ligações dos ácidos graxos.\n\nCom a hidrogenação, a gordura resultante:","o":["fica mais saturada e com ponto de fusão mais alto, tornando-se pastosa ou sólida","fica mais insaturada e mais líquida","passa a ter cadeias mais curtas","passa a ser um sal de ácido graxo"],"e":"A adição de H₂ transforma C=C em C–C: mais saturação, moléculas mais compactas e ponto de fusão maior.","s":3},{"d":2,"q":"O mau cheiro de peixe vem de aminas voláteis, como a trimetilamina, que são bases fracas. Em muitas receitas, passa-se limão (ácido cítrico) sobre o peixe antes de prepará-lo.\n\nO limão ameniza o cheiro porque o ácido:","o":["reage com as aminas formando sais, menos voláteis","dissolve a gordura do peixe","aumenta o pH do alimento","destrói todas as proteínas"],"e":"Ácido + amina (base) → sal orgânico, iônico e pouco volátil, que praticamente não evapora.","s":3},{"d":2,"q":"As proteínas são polímeros de aminoácidos, ligados entre si por ligações peptídicas, formadas entre o grupo –COOH de um aminoácido e o –NH₂ do seguinte, com saída de água.\n\nA ligação peptídica corresponde, quimicamente, à função:","o":["amida","éter","amina","cetona"],"e":"A união –CO–NH– é o grupo funcional da amida.","s":3},{"d":2,"q":"O mentol, do óleo de hortelã, é um álcool secundário. Por oxidação branda, ele se converte em mentona, usada em fragrâncias.\n\nA função orgânica da mentona é:","o":["cetona","aldeído","ácido carboxílico","éster"],"e":"Álcool secundário oxidado forma cetona (C=O ligado a dois carbonos).","s":3},{"d":2,"q":"O número total de átomos de carbono do composto 5-etil-2-metil-hept-3-eno é:","o":["10","8","9","11"],"e":"Cadeia principal com 7 C (hept) + metil (1) + etil (2) = 10 C.","s":3},{"d":1,"q":"No 2,3-dimetilbutano, os números de carbonos primários, secundários e terciários são, respectivamente:","o":["4, 0 e 2","4, 1 e 1","3, 2 e 1","2, 2 e 2"],"e":"CH₃–CH(CH₃)–CH(CH₃)–CH₃: quatro CH₃ (primários), nenhum CH₂ e dois CH (terciários).","s":3},{"d":1,"q":"Os isômeros de fórmula molecular C₃H₈O incluem dois álcoois e um éter. O número total de isômeros é:","o":["3","2","4","5"],"e":"Propan-1-ol, propan-2-ol e metoxietano: 3 isômeros.","s":3},{"d":3,"q":"Atente para as afirmações a seguir sobre isomeria óptica.\nI. Carbono quiral é aquele ligado a quatro grupos diferentes.\nII. Uma molécula com dois carbonos quirais diferentes possui 4 estereoisômeros ópticos.\nIII. A mistura racêmica desvia o plano da luz polarizada.\n\nEstá correto o que se afirma em:","o":["I e II apenas","I e III apenas","II e III apenas","I, II e III"],"e":"III é falsa: a mistura racêmica (50% de cada enantiômero) é opticamente inativa. II: 2ⁿ = 2² = 4.","s":3},{"d":1,"q":"Assinale a opção que classifica corretamente a reação orgânica:","o":["CH₃–CH₃ + Cl₂ → CH₃–CH₂Cl + HCl (substituição)","C₂H₄ + Br₂ → C₂H₄Br₂ (substituição)","CH₃CH₂OH → CH₂=CH₂ + H₂O (adição)","C₂H₄ + H₂ → C₂H₆ (oxidação)"],"e":"Um H é trocado por Cl: substituição. As demais: adição, eliminação e adição (hidrogenação).","s":3},{"d":3,"q":"Relacione os compostos da Coluna I com a função da Coluna II.\nColuna I: 1. CH₃COOCH₃   2. CH₃CONH₂   3. CH₃CH₂OH   4. CH₃COCH₃\nColuna II: ( ) álcool   ( ) cetona   ( ) éster   ( ) amida\n\nA sequência correta, de cima para baixo, é:","o":["3, 4, 1, 2","3, 1, 4, 2","4, 3, 2, 1","1, 4, 3, 2"],"e":"CH₃CH₂OH é álcool (3); CH₃COCH₃ é cetona (4); CH₃COOCH₃ é éster (1); CH₃CONH₂ é amida (2).","s":3},{"d":3,"q":"Escreva V ou F, conforme seja verdadeiro ou falso o que se afirma sobre hidrocarbonetos.\n( ) O etino é um alcino.\n( ) O ciclo-hexano é um hidrocarboneto aromático.\n( ) Os alcenos têm ao menos uma dupla ligação entre carbonos.\n( ) O metano é um hidrocarboneto insaturado.\n\nA sequência correta, de cima para baixo, é:","o":["V, F, V, F","F, V, V, F","V, V, F, F","V, F, F, V"],"e":"Etino (tripla) é alcino: V. Ciclo-hexano é cicloalcano, não aromático: F. Alcenos têm C=C: V. Metano é saturado: F.","s":3},{"d":2,"q":"No composto CH₂=CH–C≡CH, o número de carbonos com hibridização sp² e sp é, respectivamente:","o":["2 e 2","3 e 1","1 e 3","0 e 4"],"e":"CH₂= e =CH– são sp² (dupla); –C≡ e ≡CH são sp (tripla).","s":3},{"d":1,"q":"Por oxidação branda do propan-2-ol (álcool secundário), obtém-se:","o":["propanona","propanal","ácido propanoico","propeno"],"e":"Álcool secundário → cetona: propan-2-ol → propanona (acetona).","s":3},{"d":1,"q":"A reação entre o ácido butanoico e o etanol, em meio ácido, produz água e:","o":["butanoato de etila","etanoato de butila","propanoato de etila","butanoato de metila"],"e":"O nome do éster vem do ácido (butanoato) e do álcool (etila): butanoato de etila, de aroma de abacaxi.","s":3},{"d":1,"q":"O 1,3-dimetilbenzeno, também chamado de xileno, é o isômero de posição denominado:","o":["meta-xileno","orto-xileno","para-xileno","iso-xileno"],"e":"Substituintes nas posições 1,3 do anel: meta.","s":3},{"d":2,"q":"O monômero do PVC (policloreto de vinila) é o:","o":["CH₂=CHCℓ","CH₂=CH₂","CH₂=CCℓ₂","CH₃–CH₂Cℓ"],"e":"O PVC vem da polimerização de adição do cloroeteno (cloreto de vinila), CH₂=CHCℓ.","s":3},{"d":3,"q":"Atente para as afirmações a seguir sobre polímeros.\nI. Nos polímeros de adição, os monômeros se unem sem eliminar moléculas pequenas.\nII. O náilon é uma poliamida obtida por condensação.\nIII. O PET é um polímero de adição, do grupo das poliolefinas.\n\nEstá correto o que se afirma em:","o":["I e II apenas","I e III apenas","II e III apenas","I, II e III"],"e":"III é falsa: o PET é um poliéster, formado por condensação.","s":3},{"d":2,"q":"O iodo-131 é usado no tratamento de doenças da tireoide e tem meia-vida de 8 dias.\n\nApós 24 dias, a fração da quantidade inicial de ¹³¹I que ainda resta é de:","o":["12,5%","50%","25%","3,125%"],"e":"24 dias = 3 meias-vidas → (1/2)³ = 1/8 = 12,5%.","s":3},{"d":1,"q":"Os metais alcalinos reagem com a água liberando hidrogênio, e a reação fica mais violenta de cima para baixo na família.\n\nEntre Li, Na e K, o que reage mais vigorosamente com a água é o K porque ele:","o":["tem maior raio e menor energia de ionização, perdendo o elétron com mais facilidade","tem menor raio e maior energia de ionização","é o mais denso","tem maior eletronegatividade"],"e":"Descendo no grupo o raio aumenta e a energia de ionização diminui: o elétron de valência é perdido mais facilmente.","s":1},{"d":1,"q":"O número de elétrons desemparelhados no íon Mn²⁺ (Z = 25) é:","o":["5","1","3","7"],"e":"Mn: [Ar] 4s² 3d⁵. Mn²⁺ perde os 2 elétrons do 4s e fica 3d⁵: cinco orbitais d com um elétron cada.","s":1},{"d":2,"q":"Assinale o conjunto de números quânticos (n, ℓ, mℓ, ms) que NÃO é permitido:","o":["(3, 3, 0, +½)","(2, 1, –1, +½)","(3, 2, +2, –½)","(4, 0, 0, –½)"],"e":"ℓ varia de 0 a n–1. Para n = 3, ℓ não pode ser 3.","s":1},{"d":2,"q":"Entre as espécies isoeletrônicas O²⁻, F⁻, Na⁺ e Mg²⁺, a de maior raio é:","o":["O²⁻","F⁻","Na⁺","Mg²⁺"],"e":"Com o mesmo número de elétrons (10), quanto menor a carga nuclear, maior o raio. O (Z = 8) tem a menor carga nuclear.","s":1},{"d":2,"q":"O ²³⁸₉₂U decai até o ²⁰⁶₈₂Pb. O número de partículas alfa e beta emitidas nesse processo é, respectivamente:","o":["8 e 6","8 e 4","6 e 8","7 e 6"],"e":"Massa: (238 – 206)/4 = 8 α. Carga: 92 – 16 = 76; para chegar a 82 são necessárias 6 β.","s":3},{"d":3,"q":"Escreva V ou F, conforme seja verdadeiro ou falso o que se afirma sobre os modelos atômicos.\n( ) Thomson propôs um átomo divisível, com elétrons incrustados numa esfera positiva.\n( ) Rutherford, com partículas alfa e uma folha de ouro, concluiu que existe um núcleo pequeno e denso.\n( ) Bohr propôs que os elétrons ocupam níveis de energia quantizados.\n( ) Dalton descobriu o elétron.\n\nA sequência correta, de cima para baixo, é:","o":["V, V, V, F","V, F, V, V","F, V, V, V","V, V, F, F"],"e":"O elétron foi descoberto por Thomson, não por Dalton.","s":3},{"d":2,"q":"Num átomo, o 4º nível tem o subnível s completo, o subnível p com a metade do máximo de elétrons e o subnível d completo. O total de elétrons desse nível é:","o":["15","13","17","19"],"e":"s completo = 2; p com a metade de 6 = 3; d completo = 10. Total: 15.","s":1},{"d":2,"q":"O etanol (46 g/mol) é queimado como combustível: C₂H₆O + 3 O₂ → 2 CO₂ + 3 H₂O.\n\nA queima completa de 230 g de etanol libera uma massa de CO₂ (44 g/mol) igual a:","o":["440 g","220 g","880 g","1 100 g"],"e":"230 g ÷ 46 = 5 mol de etanol → 10 mol de CO₂ × 44 g/mol = 440 g.","s":2},{"d":2,"q":"O ferro é obtido da hematita (Fe₂O₃) em alto-forno: Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂ (Fe = 56; O = 16).\n\nUma tonelada de minério com 80% de Fe₂O₃, com rendimento de 100%, produz uma massa de ferro de:","o":["560 kg","280 kg","392 kg","448 kg"],"e":"800 kg de Fe₂O₃ = 5 000 mol → 10 000 mol de Fe × 56 g/mol = 560 kg.","s":2},{"d":2,"q":"Em airbags, a azida de sódio se decompõe segundo 2 NaN₃ → 2 Na + 3 N₂, e o gás nitrogênio infla a bolsa (NaN₃ = 65 g/mol).\n\nO volume de N₂, nas CNTP (22,4 L/mol), produzido por 130 g de azida é de:","o":["67,2 L","22,4 L","44,8 L","134,4 L"],"e":"130 g ÷ 65 = 2 mol de NaN₃ → 3 mol de N₂ → 3 × 22,4 = 67,2 L.","s":2},{"d":2,"q":"Numa neutralização, 4,0 g de NaOH (40 g/mol) reagem com 9,8 g de H₂SO₄ (98 g/mol): 2 NaOH + H₂SO₄ → Na₂SO₄ + 2 H₂O.\n\nA massa de reagente que fica em excesso é:","o":["4,9 g de H₂SO₄","nenhuma, pois reagem totalmente","2,45 g de H₂SO₄","5,1 g de NaOH"],"e":"0,1 mol de NaOH consome só 0,05 mol de H₂SO₄ (4,9 g). Sobram 0,05 mol = 4,9 g de H₂SO₄.","s":2},{"d":2,"q":"A ureia, CO(NH₂)₂ (60 g/mol), é um fertilizante nitrogenado muito usado (N = 14).\n\nO teor de nitrogênio na ureia, em massa, é de aproximadamente:","o":["47%","23%","35%","93%"],"e":"28 g de N em 60 g de ureia: 28/60 ≈ 0,47 = 47%.","s":2},{"d":2,"q":"Na síntese N₂ + 3 H₂ → 2 NH₃, 28 g de N₂ em excesso de H₂ produziram 25,5 g de NH₃ (N = 14; H = 1). O rendimento foi de:","o":["75%","50%","65%","85%"],"e":"Teórico: 1 mol de N₂ → 2 mol de NH₃ = 34 g. Rendimento = 25,5/34 = 75%.","s":2},{"d":1,"q":"Um composto contém 40% de C, 6,7% de H e 53,3% de O em massa (C = 12; H = 1; O = 16). Sua fórmula mínima é:","o":["CH₂O","CHO","C₂H₄O","CH₄O"],"e":"Em mol: C 3,33; H 6,7; O 3,33. Dividindo por 3,33: C 1; H 2; O 1.","s":2},{"d":2,"q":"O teor percentual de sódio no carbonato de sódio, Na₂CO₃ (Na = 23; C = 12; O = 16), é de aproximadamente:","o":["43,4%","21,7%","52,8%","57,5%"],"e":"M = 106 g/mol; 46/106 = 0,434.","s":2},{"d":2,"q":"O número de átomos existentes em 0,5 mol de CO₂ (N_A = 6×10²³ mol⁻¹) é:","o":["9×10²³","3×10²³","6×10²³","1,8×10²⁴"],"e":"0,5 mol de moléculas = 3×10²³ moléculas × 3 átomos = 9×10²³ átomos.","s":2},{"d":1,"q":"A naftalina, usada em armários, é um sólido que desaparece aos poucos à temperatura ambiente, sem passar pelo estado líquido.\n\nIsso ocorre porque as moléculas apolares da naftalina se mantêm unidas por:","o":["forças de dispersão de London, fracas, facilitando a sublimação","ligações iônicas","ligações de hidrogênio","ligações metálicas"],"e":"Entre moléculas apolares só há dipolo induzido (London), forças fracas: o sólido sublima com facilidade.","s":1},{"d":1,"q":"O etanol dissolve-se em água em qualquer proporção, enquanto o óleo de cozinha não se mistura com ela.\n\nA miscibilidade do etanol em água se explica por:","o":["ligações de hidrogênio entre a hidroxila do etanol e as moléculas de água","reação química entre os dois líquidos","forças de dispersão exclusivamente","ausência de qualquer interação"],"e":"O grupo –OH do etanol faz ligação de hidrogênio com a água. O óleo é apolar e não interage.","s":1},{"d":1,"q":"O diamante não conduz corrente elétrica, mas o grafite, também feito só de carbono, conduz.\n\nO grafite conduz porque, em cada camada de anéis hexagonais, os carbonos:","o":["têm elétrons π deslocalizados, que se movem pela camada","são sp³ e todos os elétrons estão localizados","têm mais prótons que o diamante","estão ligados por ligações de hidrogênio"],"e":"No grafite os carbonos são sp²; o elétron p restante forma uma nuvem π deslocalizada. No diamante (sp³) todos os elétrons estão em ligações localizadas.","s":1},{"d":1,"q":"Assinale a afirmação verdadeira:","o":["O BF₃ tem geometria trigonal plana e é apolar.","O NH₃ tem geometria trigonal plana e é apolar.","O CO₂ tem geometria angular e é polar.","A H₂O tem geometria linear e é apolar."],"e":"BF₃: três pares ligantes, 120°, dipolos se anulam. NH₃ é piramidal e polar; CO₂ é linear e apolar; H₂O é angular e polar.","s":1},{"d":3,"q":"Atente para as afirmações a seguir.\nI. Entre as moléculas de água ocorrem ligações de hidrogênio.\nII. O metano faz ligações de hidrogênio.\nIII. O metanol tem ponto de ebulição maior que o do etano, por fazer ligações de hidrogênio.\n\nEstá correto o que se afirma em:","o":["I e III apenas","I e II apenas","II e III apenas","I, II e III"],"e":"II é falsa: o CH₄ é apolar e não tem H ligado a F, O ou N.","s":1},{"d":1,"q":"Os tipos de ligação química presentes no NaCℓ, no Cℓ₂ e no HCℓ são, respectivamente:","o":["iônica, covalente apolar e covalente polar","covalente polar, iônica e covalente apolar","covalente apolar, covalente polar e iônica","iônica, covalente polar e metálica"],"e":"NaCℓ: metal + ametal (iônica). Cℓ₂: átomos iguais (apolar). HCℓ: ametais diferentes (polar).","s":1},{"d":1,"q":"Solos muito ácidos prejudicam a lavoura. Os agricultores aplicam calcário (CaCO₃) para corrigi-los (calagem).\n\nO calcário eleva o pH do solo porque o íon carbonato:","o":["reage com H⁺, consumindo-o e formando CO₂ e H₂O","é um ácido forte que neutraliza a água","oxida a matéria orgânica","precipita os nutrientes"],"e":"CaCO₃ + 2 H⁺ → Ca²⁺ + CO₂ + H₂O: o carbonato é uma base e consome os íons H⁺ do solo.","s":1},{"d":1,"q":"O fermento químico em pó contém bicarbonato de sódio. Ao ser aquecido na massa do bolo, ocorre 2 NaHCO₃ → Na₂CO₃ + H₂O + CO₂.\n\nO crescimento do bolo é consequência da:","o":["liberação de CO₂, que fica retido na massa formando bolhas","evaporação do açúcar","liberação de O₂","absorção de calor pelo Na₂CO₃"],"e":"O CO₂ formado na decomposição térmica expande a massa.","s":1},{"d":1,"q":"Assinale a opção que associa corretamente a fórmula e o nome do composto:","o":["NaCℓO — hipoclorito de sódio","NaCℓO₃ — hipoclorito de sódio","CaCO₃ — bicarbonato de cálcio","FeO — óxido férrico"],"e":"NaCℓO₃ é clorato; CaCO₃ é carbonato; FeO é óxido ferroso (óxido de ferro II).","s":1},{"d":2,"q":"Na equação Ca(OH)₂ + H₃PO₄ → Ca₃(PO₄)₂ + H₂O, a soma dos menores coeficientes inteiros que a balanceiam é:","o":["12","10","11","13"],"e":"3 Ca(OH)₂ + 2 H₃PO₄ → Ca₃(PO₄)₂ + 6 H₂O: 3 + 2 + 1 + 6 = 12.","s":1},{"d":2,"q":"Um mergulhador solta uma bolha de ar de 2 cm³ a 30 m de profundidade, onde a pressão total é de 4 atm.\n\nSupondo temperatura constante e pressão de 1 atm na superfície, o volume da bolha ao chegar lá será de:","o":["8 cm³","0,5 cm³","2 cm³","4 cm³"],"e":"Lei de Boyle: 4 × 2 = 1 × V → V = 8 cm³.","s":2},{"d":2,"q":"Um gás ideal, a 27 °C e 2 atm, ocupa 12,3 L (R = 0,082 atm·L/(mol·K)). A quantidade de matéria do gás é:","o":["1,0 mol","0,5 mol","2,0 mol","4,0 mol"],"e":"T = 300 K; n = PV/RT = (2 × 12,3)/(0,082 × 300) = 24,6/24,6 = 1,0 mol.","s":2},{"d":2,"q":"Nas mesmas condições, a razão entre as velocidades de efusão do H₂ (2 g/mol) e do O₂ (32 g/mol) é:","o":["4","2","8","16"],"e":"Lei de Graham: v₁/v₂ = √(M₂/M₁) = √(32/2) = 4.","s":2},{"d":2,"q":"O vinagre comercial tem cerca de 4% (m/V) de ácido acético, CH₃COOH (60 g/mol).\n\nA concentração molar aproximada do ácido acético no vinagre é de:","o":["0,67 mol/L","0,40 mol/L","2,4 mol/L","4,0 mol/L"],"e":"4 g em 100 mL = 40 g/L; 40 ÷ 60 ≈ 0,67 mol/L.","s":2},{"d":1,"q":"A carne-de-sol e o bacalhau são conservados com grande quantidade de sal.\n\nO sal conserva o alimento porque cria um meio:","o":["hipertônico, em que a água sai dos microrganismos por osmose e eles se desidratam","hipotônico, que faz os microrganismos incharem","ácido, que dissolve as bactérias","sem solutos"],"e":"O meio muito concentrado (hipertônico) retira a água das células de microrganismos por osmose.","s":2},{"d":2,"q":"Um técnico mistura 200 mL de NaCℓ 0,6 mol/L com 300 mL de NaCℓ 0,1 mol/L.\n\nA concentração final da solução é de:","o":["0,30 mol/L","0,15 mol/L","0,35 mol/L","0,70 mol/L"],"e":"n = 0,6 × 0,2 + 0,1 × 0,3 = 0,15 mol em 0,5 L → 0,30 mol/L.","s":2},{"d":2,"q":"Os radiadores de carros contêm etilenoglicol misturado à água. Com isso, a mistura só congela a temperaturas mais baixas e ferve a temperaturas mais altas que a água pura.\n\nEsse comportamento é explicado pelas propriedades:","o":["coligativas, que dependem do número de partículas dissolvidas","organolépticas","radioativas","ondulatórias"],"e":"Soluto não volátil abaixa o ponto de congelamento (crioscopia) e eleva o de ebulição (ebulioscopia).","s":2},{"d":2,"q":"Uma solução aquosa 0,5 mol/kg de um soluto molecular não volátil (Kc da água = 1,86 °C·kg/mol) congela, aproximadamente, a:","o":["–0,93 °C","–1,86 °C","–0,46 °C","–3,72 °C"],"e":"ΔTc = Kc × W = 1,86 × 0,5 = 0,93 °C abaixo de 0 °C.","s":2},{"d":1,"q":"Entre as soluções aquosas de mesma concentração (0,1 mol/L), a que apresenta maior pressão osmótica é a de:","o":["Aℓ₂(SO₄)₃","glicose","NaCℓ","CaCℓ₂"],"e":"Aℓ₂(SO₄)₃ libera 5 íons por fórmula; CaCℓ₂, 3; NaCℓ, 2; glicose, 1.","s":2},{"d":2,"q":"O ácido sulfúrico concentrado tem 98% em massa e densidade 1,8 g/mL (H₂SO₄ = 98 g/mol). Sua concentração molar é de:","o":["18 mol/L","9 mol/L","36 mol/L","98 mol/L"],"e":"1 L = 1 800 g; 98% = 1 764 g; 1 764 ÷ 98 = 18 mol.","s":2},{"d":1,"q":"Numa estação de tratamento, adiciona-se sulfato de alumínio à água, que forma flocos que carregam as partículas em suspensão.\n\nEssa etapa é chamada de:","o":["floculação, seguida de decantação","cloração","fluoretação","dessalinização"],"e":"O coagulante agrega as partículas em flocos maiores, que depois sedimentam (decantação).","s":1},{"d":2,"q":"No refino do petróleo, a mistura é aquecida e entra numa torre, onde os componentes saem em alturas diferentes: gases (GLP) no topo; gasolina e querosene no meio; óleo diesel e asfalto na base.\n\nEsse processo se baseia na diferença de:","o":["ponto de ebulição","cor dos componentes","carga elétrica","tamanho dos grãos"],"e":"Destilação fracionada: as frações de menor ponto de ebulição sobem mais e saem mais acima.","s":1},{"d":1,"q":"O café coado é preparado passando água quente pelo pó de café, que fica retido num filtro de papel.\n\nAs operações envolvidas, nessa ordem, são:","o":["extração (dissolução) dos componentes solúveis e filtração","decantação e peneiração","destilação e condensação","centrifugação e flotação"],"e":"A água quente extrai as substâncias solúveis do pó e o papel retém o sólido insolúvel.","s":1},{"d":1,"q":"Um técnico precisa separar óleo vegetal de água em um resíduo de laboratório.\n\nO método mais adequado é a:","o":["decantação, usando funil de separação","peneiração","destilação fracionada","evaporação do óleo"],"e":"Óleo e água são líquidos imiscíveis e de densidades diferentes: decantação em funil de separação.","s":1},{"d":1,"q":"Nas salinas do litoral cearense, a água do mar é conduzida a tanques rasos e o sal é recolhido depois de algum tempo.\n\nA separação do sal da água ocorre por:","o":["evaporação da água, com cristalização do sal","filtração","decantação","imantação"],"e":"O sol evapora a água; o sal, menos volátil, cristaliza e é recolhido.","s":1},{"d":1,"q":"Filtros de água com carvão ativado removem cloro, odores e outros compostos orgânicos dissolvidos.\n\nO processo que ocorre na superfície do carvão ativado é a:","o":["adsorção, em que as substâncias ficam retidas na superfície","absorção, em que as substâncias penetram no volume do carvão","fusão","neutralização"],"e":"Adsorção é a fixação de moléculas na superfície do sólido; o carvão ativado tem enorme área superficial.","s":1},{"d":1,"q":"O funil de separação (ou de decantação) é utilizado em laboratório para separar:","o":["líquidos imiscíveis","sólidos de líquidos, por filtração","gases de sólidos","líquidos miscíveis com pontos de ebulição diferentes"],"e":"Líquidos imiscíveis formam fases distintas, e a de maior densidade é escoada pela torneira.","s":1},{"d":1,"q":"Ao aquecer uma substância pura sob pressão constante, durante a mudança de estado físico a temperatura:","o":["permanece constante","aumenta linearmente","diminui","oscila"],"e":"Em substância pura, a temperatura fica constante durante a fusão e a ebulição.","s":1},{"d":2,"q":"Nos rótulos, cada grama de carboidrato fornece cerca de 4 kcal e cada grama de gordura, cerca de 9 kcal.\n\nUma barra com 20 g de carboidrato e 10 g de gordura fornece, aproximadamente:","o":["170 kcal","100 kcal","200 kcal","270 kcal"],"e":"20 × 4 + 10 × 9 = 80 + 90 = 170 kcal.","s":2},{"d":2,"q":"A quantidade de calor necessária para aquecer 500 g de água de 20 °C a 60 °C (c = 1 cal/g·°C) é de:","o":["20 kcal","10 kcal","30 kcal","40 kcal"],"e":"Q = m·c·ΔT = 500 × 1 × 40 = 20 000 cal = 20 kcal.","s":2},{"d":2,"q":"Sabendo que A + B → C tem ΔH = –50 kJ e C → D tem ΔH = +20 kJ, o ΔH de A + B → D é:","o":["–30 kJ","–70 kJ","+30 kJ","+70 kJ"],"e":"Lei de Hess: –50 + 20 = –30 kJ.","s":2},{"d":1,"q":"A lactase, enzima do intestino, acelera a quebra da lactose. Em temperaturas muito acima da corporal, a enzima perde a atividade.\n\nIsso acontece porque a alta temperatura:","o":["desnatura a enzima, alterando sua estrutura e impedindo-a de catalisar","reduz o número de colisões","aumenta a quantidade de lactose","transforma a enzima em substrato"],"e":"Enzimas são proteínas. O calor excessivo desfaz sua estrutura tridimensional (desnaturação) e elas deixam de catalisar.","s":2},{"d":2,"q":"A lei de velocidade de uma reação é v = k·[A]·[B]². Triplicando-se a concentração de B, mantendo A constante, a velocidade fica multiplicada por:","o":["9","3","6","27"],"e":"v' = k·[A]·(3[B])² = 9·v.","s":2},{"d":3,"q":"Atente para as afirmações a seguir.\nI. Aumentar a superfície de contato de um reagente sólido aumenta a velocidade da reação.\nII. O catalisador aumenta a energia de ativação da reação.\nIII. Aumentar a temperatura aumenta a fração de moléculas com energia igual ou maior que a de ativação.\n\nEstá correto o que se afirma em:","o":["I e III apenas","I e II apenas","II e III apenas","I, II e III"],"e":"II é falsa: o catalisador diminui a energia de ativação.","s":2},{"d":1,"q":"A hidroxiapatita do esmalte dos dentes sofre o equilíbrio Ca₅(PO₄)₃OH(s) ⇌ 5 Ca²⁺ + 3 PO₄³⁻ + OH⁻. Alimentos ácidos fornecem H⁺ à boca.\n\nOs íons H⁺ favorecem a desmineralização do esmalte porque:","o":["consomem OH⁻, deslocando o equilíbrio para a direita","aumentam a concentração de OH⁻","consomem Ca²⁺, deslocando para a esquerda","tornam a hidroxiapatita um gás"],"e":"H⁺ + OH⁻ → H₂O reduz [OH⁻]. Pelo princípio de Le Chatelier o equilíbrio vai para a direita, dissolvendo o sólido.","s":2},{"d":1,"q":"O pH do sangue é mantido em torno de 7,4 pelo sistema tampão H₂CO₃/HCO₃⁻.\n\nQuando um excesso de H⁺ entra no sangue, o tampão:","o":["tem o HCO₃⁻ reagindo com H⁺ e formando H₂CO₃, o que atenua a queda do pH","libera mais H⁺","elimina completamente o H⁺ sem alterar nada","ioniza totalmente o H₂CO₃"],"e":"HCO₃⁻ + H⁺ → H₂CO₃: a base conjugada consome o ácido adicionado e o pH varia pouco.","s":2},{"d":1,"q":"O cloreto de amônio, NH₄Cℓ, usado em pilhas secas, é um sal de ácido forte (HCℓ) e base fraca (NH₃).\n\nA solução aquosa de NH₄Cℓ é:","o":["ácida, pois o NH₄⁺ doa H⁺ à água","neutra, pois o sal é iônico","básica, pois libera NH₃ gasoso","ácida, pois o Cℓ⁻ doa H⁺"],"e":"NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺: a hidrólise do cátion torna a solução ácida.","s":2},{"d":1,"q":"Na produção de amônia, N₂(g) + 3 H₂(g) ⇌ 2 NH₃(g), as indústrias trabalham com pressões muito altas.\n\nO aumento da pressão favorece a formação de NH₃ porque:","o":["desloca o equilíbrio para o lado de menor quantidade de mols de gás (2 mol, contra 4 mol)","diminui a temperatura","aumenta a constante de equilíbrio","funciona como catalisador"],"e":"Mais pressão desloca o equilíbrio para o lado de menor volume gasoso, os produtos (2 mol contra 4 mol).","s":2},{"d":2,"q":"O leite de magnésia, usado como antiácido, tem pH próximo de 10 a 25 °C.\n\nNessa solução, a concentração de OH⁻ é de aproximadamente:","o":["10⁻⁴ mol/L","10⁻¹⁰ mol/L","10⁻⁷ mol/L","10⁻¹⁴ mol/L"],"e":"pH + pOH = 14 → pOH = 4 → [OH⁻] = 10⁻⁴ mol/L.","s":2},{"d":2,"q":"No equilíbrio 2 SO₂ + O₂ ⇌ 2 SO₃, as concentrações são [SO₂] = 0,2; [O₂] = 0,5 e [SO₃] = 0,4 mol/L. O valor de Kc é:","o":["8","2","4","16"],"e":"Kc = [SO₃]² / ([SO₂]²·[O₂]) = 0,16 / (0,04 × 0,5) = 8.","s":2},{"d":2,"q":"O pH de uma solução aquosa de NaOH 0,001 mol/L, a 25 °C, é:","o":["11","3","9","14"],"e":"[OH⁻] = 10⁻³ → pOH = 3 → pH = 11.","s":2},{"d":3,"q":"Atente para as afirmações a seguir.\nI. O valor de Kc depende da temperatura.\nII. Aumentar a pressão desloca N₂ + 3 H₂ ⇌ 2 NH₃ para a direita.\nIII. O catalisador altera o valor de Kc.\n\nEstá correto o que se afirma em:","o":["I e II apenas","I e III apenas","II e III apenas","I, II e III"],"e":"III é falsa: o catalisador acelera igualmente os dois sentidos e não altera Kc.","s":2},{"d":2,"q":"Objetos de prata escurecem por causa do sulfeto de prata (Ag₂S). Uma técnica caseira de limpeza coloca o objeto em contato com papel-alumínio numa solução de bicarbonato: 3 Ag₂S + 2 Aℓ → 6 Ag + Aℓ₂S₃.\n\nNessa reação, o alumínio atua como:","o":["agente redutor, pois se oxida e reduz os íons Ag⁺ a prata metálica","agente oxidante, pois se reduz","catalisador, sem participar da reação","ácido de Lewis apenas"],"e":"Aℓ → Aℓ³⁺ + 3 e⁻: oxida (agente redutor), e a Ag⁺ recebe elétrons, voltando a prata metálica.","s":3},{"d":1,"q":"O hidrogênio verde é produzido pela eletrólise da água usando energia de fontes renováveis: 2 H₂O → 2 H₂ + O₂.\n\nNa eletrólise, o gás H₂ é formado no:","o":["cátodo, por redução da água ou dos íons H⁺","ânodo, por oxidação","cátodo, por oxidação","eletrólito, sem transferência de elétrons"],"e":"Na eletrólise o cátodo (polo negativo) é onde ocorre a redução, e o hidrogênio vem da redução da água ou do H⁺.","s":3},{"d":2,"q":"Na prateação de talheres, uma corrente de 10 A circula por 965 s numa solução de Ag⁺ (Ag = 108 g/mol; 1 F = 96 500 C/mol de elétrons).\n\nA massa de prata depositada é de:","o":["10,8 g","1,08 g","21,6 g","108 g"],"e":"Q = 10 × 965 = 9 650 C = 0,1 mol de e⁻. Ag⁺ + e⁻ → Ag: 0,1 mol × 108 = 10,8 g.","s":3},{"d":1,"q":"Estruturas de ferro em regiões litorâneas enferrujam mais depressa do que no interior do continente.\n\nEsse efeito é explicado por:","o":["a umidade com sais formar um eletrólito que facilita o fluxo de íons e acelera a oxidação do ferro","o sal reduzir o ferro a Fe⁰","a ausência de oxigênio no litoral","a luz solar ser mais fraca"],"e":"A água salgada é um bom eletrólito: o circuito elétrico da corrosão (Fe → Fe²⁺ + 2 e⁻) funciona melhor.","s":3},{"d":1,"q":"Potenciais-padrão de redução: Fe²⁺/Fe = –0,44 V; Cu²⁺/Cu = +0,34 V; Mg²⁺/Mg = –2,37 V; Ag⁺/Ag = +0,80 V.\n\nO metal que pode ser usado como metal de sacrifício para proteger o ferro é o:","o":["magnésio","cobre","prata","platina"],"e":"O metal de sacrifício deve ter potencial de redução menor que o do ferro, para oxidar-se no lugar dele: Mg.","s":3},{"d":2,"q":"O número de oxidação do crômio no dicromato de potássio, K₂Cr₂O₇, é:","o":["+6","+3","+5","+7"],"e":"2(+1) + 2x + 7(–2) = 0 → 2x = 12 → x = +6.","s":3},{"d":2,"q":"Dados: E°(Ag⁺/Ag) = +0,80 V; E°(Cu²⁺/Cu) = +0,34 V.\n\nEm uma pilha formada por Ag e Cu, o ΔE° e o eletrodo que funciona como ânodo são, respectivamente:","o":["0,46 V; Cu","0,46 V; Ag","1,14 V; Cu","1,14 V; Ag"],"e":"ΔE° = 0,80 – 0,34 = 0,46 V. O cobre (menor potencial) oxida: é o ânodo.","s":3},{"d":2,"q":"Para depositar 1 mol de alumínio a partir de íons Aℓ³⁺ é necessária a passagem de uma carga elétrica igual a:","o":["3 F","1 F","2 F","6 F"],"e":"Aℓ³⁺ + 3 e⁻ → Aℓ: 3 mol de elétrons = 3 faradays.","s":3},{"d":1,"q":"O etanol da cana-de-açúcar é considerado um combustível de baixo impacto climático.\n\nIsso se deve ao fato de o CO₂ liberado na queima:","o":["ter sido retirado da atmosfera pela cana durante a fotossíntese, o que torna o balanço de carbono próximo de neutro","ser todo absorvido pelos oceanos","ser convertido em CO","ser mais leve que o ar"],"e":"A cana absorve CO₂ ao crescer; a queima devolve ao ar parte do que foi retirado. Ainda há emissões no cultivo e no transporte.","s":3},{"d":1,"q":"Pilhas e baterias descartadas no lixo comum podem conter Pb, Cd e Hg.\n\nO risco ambiental desses metais está no fato de eles:","o":["contaminarem solo e água e se acumularem na cadeia alimentar","se decomporem rápido em CO₂","reagirem só com o gás nitrogênio","aumentarem o pH do mar"],"e":"Metais pesados não são degradados; bioacumulam e se concentram ao longo da cadeia alimentar (biomagnificação).","s":3},{"d":2,"q":"O metano de aterros é um gás de efeito estufa cerca de 28 vezes mais potente que o CO₂. Algumas usinas queimam o biogás: CH₄ + 2 O₂ → CO₂ + 2 H₂O.\n\nQueimar o metano reduz o impacto climático porque:","o":["converte o CH₄ em CO₂, gás de menor potencial de aquecimento, e ainda pode gerar energia","forma ozônio","produz mais metano","forma CFCs"],"e":"CO₂ aquece menos que o CH₄ por molécula; além disso, a energia da combustão pode ser aproveitada.","s":3},{"d":1,"q":"No ar seco da troposfera, os dois gases mais abundantes são o N₂ (cerca de 78%) e o O₂ (cerca de 21%). O terceiro mais abundante é o:","o":["argônio","dióxido de carbono","neônio","vapor de água"],"e":"O argônio representa cerca de 0,93%, bem mais que o CO₂ (cerca de 0,04%).","s":3}];
+(function(){
+const $=id=>document.getElementById(id);
+const S={rt:null,db:'',code:'',cache:null,qs:[],qi:-1,secs:30,opts:[],cor:0,phase:'setup',t0:0,iv:null,stream:null,busy:false,susp:false,revealT:null};
+function show(id){document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id));window.scrollTo(0,0)}
+function msg(id,t){const m=$(id);m.textContent=t||'';m.classList.toggle('on',!!t)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function genCode(){const c='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
+function chk(id){return [...document.querySelectorAll('#'+id+' input:checked')].map(x=>+x.value)}
+
+/* ---------- configuração ---------- */
+$('db').value=localStorage.getItem('smq-db')||'';
+function pool(){const se=chk('c-ser'),ni=chk('c-niv');return BANK.filter(b=>se.includes(b.s)&&ni.includes(b.d))}
+function upPool(){const n=pool().length;$('pool').textContent=n+' perguntas disponíveis com esses filtros.';$('b-criar').disabled=n<1}
+document.querySelectorAll('#c-ser input,#c-niv input').forEach(e=>e.onchange=upPool);upPool();
+
+/* ---------- áudio (opcional, guardado no navegador) ---------- */
+const AU={abertura:null,pergunta:null,suspense:null};
+let idb=null;
+function idbOpen(){return new Promise((ok,no)=>{const r=indexedDB.open('smq-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+function idbSet(k,v){return idbOpen().then(d=>new Promise((ok,no)=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(v,k);t.oncomplete=ok;t.onerror=()=>no(t.error)}))}
+function idbGet(k){return idbOpen().then(d=>new Promise((ok,no)=>{const r=d.transaction('f').objectStore('f').get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))}
+function setAud(k,blob){ if(AU[k]){AU[k].pause()} const a=new Audio(URL.createObjectURL(blob));a.preload='auto'; if(k!=='pergunta')a.loop=(k==='abertura'); AU[k]=a; audSt() }
+function audSt(){$('aud-st').textContent=Object.keys(AU).filter(k=>AU[k]).map(k=>'✔ '+k).join('   ')}
+['abertura','pergunta','suspense'].forEach(k=>{ idbGet(k).then(b=>{if(b)setAud(k,b)}).catch(()=>{}) });
+document.querySelectorAll('input[type=file]').forEach(i=>i.onchange=()=>{const f=i.files[0];if(!f)return;setAud(i.dataset.k,f);idbSet(i.dataset.k,f).catch(()=>{})});
+function play(k,loop){const a=AU[k];if(!a)return;try{a.currentTime=0;if(loop!==undefined)a.loop=loop;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function stop(k){const a=AU[k];if(a){try{a.pause();a.currentTime=0}catch(e){}}}
+function stopAll(){['abertura','pergunta','suspense'].forEach(stop)}
+
+/* ---------- criar sala ---------- */
+$('b-criar').onclick=async()=>{
+  msg('m-db');msg('m-setup');
+  const db=normDb($('db').value);
+  if(!db){msg('m-db','Cole o endereço do Firebase (passo 1).');return}
+  $('b-criar').disabled=true;
+  try{
+    let code,tries=0;
+    do{ code=genCode(); tries++; }while(tries<8 && (await fetch(db+'/rooms/'+code+'/pub.json').then(r=>r.json())) );
+    S.rt=Rt(db);S.db=db;S.code=code;
+    await S.rt.put('rooms/'+code,{pub:{st:'lobby',seq:Date.now()},created:Date.now()});
+  }catch(e){
+    $('b-criar').disabled=false;
+    msg('m-db',(e.status===401||e.status===403)?'O Firebase recusou o acesso (erro '+e.status+'). Revise as REGRAS do Realtime Database: leitura e escrita precisam estar como true.':'Não consegui falar com o Firebase. Confira o endereço e a internet. ('+(e.message||e)+')');
+    return;
+  }
+  localStorage.setItem('smq-db',db);
+  $('b-criar').disabled=false;
+  openLobby();
+};
+function studentLink(){
+  const u=new URL('aluno.html',location.href);
+  u.search='?s='+S.code+'&d='+encodeURIComponent(S.db.replace(/^https:\/\//,''));
+  return u.href;
+}
+function openLobby(){
+  S.phase='lobby';
+  const link=studentLink();
+  $('code').textContent=S.code;$('link').textContent=link;
+  const qr=qrcode(0,'M');qr.addData(link);qr.make();$('qr').innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true});
+  show('s-lobby');play('abertura',true);
+  S.stream=S.rt.stream('rooms/'+S.code,c=>{S.cache=c;onData()},st=>{ if(st==='off')msg('m-lobby','Conexão instável… tentando de novo.'); else if(st==='on')msg('m-lobby',''); else if(st==='denied')msg('m-lobby','O Firebase recusou a conexão. Revise as regras.');});
+}
+function players(){const p=(S.cache&&S.cache.players)||{};return Object.keys(p).filter(k=>p[k]&&p[k].n).map(k=>({id:k,n:p[k].n,s:p[k].s||0,k:p[k].k||0}))}
+function onData(){
+  const ps=players();
+  if(S.phase==='lobby'){
+    $('np').textContent=ps.length;$('b-ini').disabled=ps.length<1;
+    const pl=$('plist');pl.innerHTML='';
+    ps.forEach(p=>{const c=document.createElement('span');c.className='chip';c.textContent=p.n;const x=document.createElement('b');x.textContent='×';x.title='Remover';x.onclick=()=>S.rt.del('rooms/'+S.code+'/players/'+p.id).catch(()=>{});c.appendChild(x);pl.appendChild(c)});
+  }
+  if(S.phase==='q'){
+    const a=(S.cache&&S.cache.answers&&S.cache.answers[S.qi])||{};
+    const n=Object.keys(a).filter(k=>ps.some(p=>p.id===k)).length;
+    $('ans').textContent='Respostas: '+n+'/'+ps.length;
+    if(ps.length&&n>=ps.length&&!S.revealT){S.revealT=setTimeout(reveal,700)}
+  }
+}
+$('b-sair').onclick=async()=>{ if(!confirm('Cancelar a sala? Os alunos que já entraram serão desconectados.'))return; await closeRoom(); };
+async function closeRoom(){
+  stopAll();clearInterval(S.iv);clearTimeout(S.revealT);
+  if(S.stream)S.stream.close();
+  try{ if(S.rt&&S.code)await S.rt.del('rooms/'+S.code) }catch(e){}
+  S.phase='setup';S.code='';S.cache=null;show('s-setup');
+}
+
+/* ---------- jogo ---------- */
+$('b-ini').onclick=()=>{
+  const n=Math.min(+$('nq').value,pool().length);
+  S.secs=+$('secs').value;
+  S.qs=shuffle(pool()).slice(0,n);
+  nextQ(0);
+};
+async function nextQ(i){
+  S.qi=i;S.revealT=null;S.susp=false;
+  const q=S.qs[i];
+  const ord=shuffle([0,1,2,3]);           // posição -> índice original (0 = correta)
+  S.opts=ord.map(k=>q.o[k]);S.cor=ord.indexOf(0);
+  $('qn').textContent='Pergunta '+(i+1)+'/'+S.qs.length;
+  $('qtxt').textContent=q.q;
+  const o=$('opts');o.className='';o.innerHTML='';
+  S.opts.forEach((t,k)=>{const d=document.createElement('div');d.className='op';d.style.background=COR[k];d.innerHTML='<i>'+FORM[k]+'</i><span></span><span class="cnt"></span>';d.children[1].textContent=t;o.appendChild(d)});
+  $('expl').style.display='none';$('ans').textContent='Respostas: 0/'+players().length;
+  $('b-main').textContent='Encerrar agora';$('b-main').onclick=reveal;
+  $('tfill').style.width='100%';$('tbar').style.display='block';
+  S.phase='q';show('s-q');stopAll();play('pergunta',false);
+  try{
+    await S.rt.put('rooms/'+S.code+'/pub',{st:'q',qi:i,n:S.qs.length,secs:S.secs,seq:Date.now()});
+  }catch(e){msg('m-q','Falha ao enviar a pergunta aos alunos. Verifique a internet.');}
+  S.t0=Date.now();clearInterval(S.iv);S.iv=setInterval(tick,200);tick();
+}
+function tick(){
+  if(S.phase!=='q')return;
+  const left=S.secs*1000-(Date.now()-S.t0);
+  $('timer').textContent=Math.max(0,Math.ceil(left/1000));
+  $('tfill').style.width=Math.max(0,left/(S.secs*1000)*100)+'%';
+  if(left<=30000&&!S.susp){S.susp=true;stop('pergunta');play('suspense',false)}
+  if(left<=-1200&&!S.revealT)reveal();
+}
+async function reveal(){
+  if(S.phase!=='q'||S.busy)return;
+  S.busy=true;clearInterval(S.iv);clearTimeout(S.revealT);stop('suspense');stop('pergunta');
+  const ps=players();
+  const ans=(S.cache&&S.cache.answers&&S.cache.answers[S.qi])||{};
+  const cnt=[0,0,0,0];const res={};const upd={};
+  ps.forEach(p=>{
+    const a=ans[p.id];let ok=0,pts=0;
+    if(a&&a.a>=0&&a.a<4){cnt[a.a]++; if(a.a===S.cor&&a.ms<=S.secs*1000+3000){ok=1;const f=Math.min(1,Math.max(0,a.ms/(S.secs*1000)));pts=Math.round(1000*(1-0.5*f))+Math.min(p.k,5)*50}}
+    p.s2=p.s+pts;p.k2=ok?p.k+1:0;p.ok=ok;p.pts=pts;p.ans=!!a;
+  });
+  const ord=ps.slice().sort((a,b)=>b.s2-a.s2||a.n.localeCompare(b.n));
+  ord.forEach((p,i)=>{p.rank=i+1;if(p.ans||true){res[p.id]=[p.ok,p.pts,p.s2,p.rank]}upd['players/'+p.id+'/s']=p.s2;upd['players/'+p.id+'/k']=p.k2});
+  const last=S.qi>=S.qs.length-1;
+  S.ord=ord;
+  // alunos que não responderam recebem ok=0 mas continuam em res
+  const pub={st:'rev',qi:S.qi,n:S.qs.length,secs:S.secs,cor:S.cor,res,seq:Date.now()};
+  upd['pub']=pub;
+  S.phase='rev';
+  // tela
+  $('opts').className='rev';
+  [...$('opts').children].forEach((d,k)=>{d.classList.add(k===S.cor?'yes':'no');d.querySelector('.cnt').textContent=cnt[k]});
+  const e=$('expl');e.textContent=S.qs[S.qi].e||'';e.style.display=e.textContent?'block':'none';
+  $('timer').textContent='';$('tbar').style.display='none';
+  $('b-main').textContent='Ver placar';$('b-main').onclick=rank;
+  try{ await S.rt.patch('rooms/'+S.code,upd) }catch(err){ msg('m-q','Falha ao enviar o resultado aos alunos. Verifique a internet.') }
+  S.busy=false;
+}
+async function rank(){
+  if(S.phase!=='rev')return;
+  S.phase='rank';
+  const last=S.qi>=S.qs.length-1;
+  draw('rk',S.ord.slice(0,5),5);
+  $('rk-t').textContent=last?'🏆 Placar final':'🏆 Placar — top 5';
+  $('b-rk').textContent=last?'Ver o pódio':'Próxima pergunta';
+  $('b-rk').onclick=last?endGame:()=>nextQ(S.qi+1);
+  show('s-rank');
+  try{ await S.rt.patch('rooms/'+S.code+'/pub',{st:'rank',seq:Date.now()}) }catch(e){}
+}
+function draw(id,list,max){
+  const el=$(id);el.innerHTML='';
+  list.slice(0,max).forEach((p,i)=>{const r=document.createElement('div');r.className='r';r.innerHTML='<span class="p"></span><span class="n"></span><span class="s"></span>';r.children[0].textContent=['🥇','🥈','🥉'][i]||(i+1)+'º';r.children[1].textContent=p.n;r.children[2].textContent=p.s2+' pts';el.appendChild(r)});
+}
+async function endGame(){
+  S.phase='end';
+  const res={};S.ord.forEach(p=>{res[p.id]=[p.ok,p.pts,p.s2,p.rank]});
+  const pod=$('pod');pod.innerHTML='';
+  const top=S.ord.slice(0,3);const order=[1,0,2];const hs=[190,260,150];
+  order.forEach(i=>{const p=top[i];if(!p)return;const d=document.createElement('div');d.style.height=hs[order.indexOf(i)]+'px';d.innerHTML='<div class="m">'+['🥇','🥈','🥉'][i]+'</div><div class="n"></div><div class="small"></div>';d.children[1].textContent=p.n;d.children[2].textContent=p.s2+' pts';d.style.background='rgba(255,255,255,.22)';pod.appendChild(d)});
+  draw('rk-all',S.ord,200);
+  show('s-end');stopAll();play('abertura',true);
+  try{ await S.rt.put('rooms/'+S.code+'/pub',{st:'end',n:S.qs.length,res,seq:Date.now()}) }catch(e){}
+}
+$('b-csv').onclick=()=>{
+  const rows=[['Posição','Nome','Pontos']].concat(S.ord.map(p=>[p.rank,p.n,p.s2]));
+  const csv='\ufeff'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='resultado-show-do-milhao.csv';document.body.appendChild(a);a.click();a.remove();
+};
+$('b-fim').onclick=async()=>{ if(!confirm('Fechar a sala? Os alunos perdem a conexão e o placar some do servidor (baixe o CSV antes, se quiser).'))return; await closeRoom(); };
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||/INPUT|SELECT|TEXTAREA/.test((e.target.tagName||'')))return;
+  const b={lobby:'b-ini',q:'b-main',rev:'b-main',rank:'b-rk'}[S.phase];
+  if(b&&!$(b).disabled)$(b).click();
+});
+window.__S=S;
+})();
+</script></body></html>
