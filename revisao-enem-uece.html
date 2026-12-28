@@ -1,8 +1,11 @@
 <!DOCTYPE html>
+<!-- Criado por Prof. Dr. Vitor Martins · © 2026 · Todos os direitos reservados. Uso em sala de aula autorizado; reprodução, venda ou republicação sem autorização do autor é proibida. -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Prof. Dr. Vitor Martins">
+<meta name="copyright" content="© 2026 Prof. Dr. Vitor Martins. Todos os direitos reservados.">
 <title>Revisão ENEM e UECE</title>
 <style>
 
@@ -80,7 +83,7 @@ ol.sol{padding-left:22px;margin:6px 0}ol.sol li{margin-bottom:4px}
 </head>
 <body>
 <main>
-<header><h1>Revisão ENEM e UECE</h1><p>Resumos por tema, perfil das provas, simulados no estilo ENEM e UECE com gabarito comentado e plano de revisão.</p></header>
+<header><h1>Revisão ENEM e UECE <small class="por" style="font-size:.5em;font-weight:600;opacity:.88;margin-left:.7em;white-space:nowrap;display:inline-block">por Prof. Dr. Vitor Martins</small></h1><p>Resumos por tema, perfil das provas, simulados no estilo ENEM e UECE com gabarito comentado e plano de revisão.</p></header>
 <div id="tabs" role="group" aria-label="Atividade"></div>
 <div id="view"></div>
 <p class="mut" style="font-size:.88rem">Questões originais, escritas por tema e estilo das provas do ENEM e da UECE (não são questões oficiais). Massas atômicas aproximadas; use a folha de constantes.</p>
@@ -414,6 +417,47 @@ setInterval(()=>{if(TAB=="sim"&&X.ph=="run"){if(X.tl&&curT()>=X.tl){finishExam()
 document.addEventListener("keydown",e=>{if(TAB!="sim"||X.ph!="run"||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const E=X.ex[X.i],k="abcde".indexOf(e.key.toLowerCase());
  if(k>=0&&k<E.ord.length&&e.key.length==1){const stu=X.mode=="estudo";if(stu&&E.sel>=0)return;E.sel=k;X.conf=0;simRun()}else if(e.key=="ArrowRight"&&X.i<X.ex.length-1){X.i++;simRun()}else if(e.key=="ArrowLeft"&&X.i>0){X.i--;simRun()}});
 setTab("res");
+
+</script>
+<p style="text-align:center;font-size:.8rem;opacity:.75;margin:28px 14px 18px;line-height:1.5">Criado por <b>Prof. Dr. Vitor Martins</b> · © 2026 · Todos os direitos reservados. Uso em sala de aula autorizado; reprodução, venda ou republicação sem autorização do autor é proibida.</p>
+<script>
+/* Criado por Prof. Dr. Vitor Martins. Todos os direitos reservados. */
+(function(){
+  var PROTEGER=true;                 /* troque por false para desligar as travas de copia */
+  var AUTOR='Prof. Dr. Vitor Martins';
+  var OFICIAL_HOST='vitormestre02.github.io';
+  var OFICIAL_URL='https://vitormestre02.github.io/Show-QuimIA/revisao-enem-uece.html';
+  window.__autoria=AUTOR;
+  try{
+    console.log('%c'+AUTOR,'font:700 16px sans-serif;color:#0b6e8f');
+    console.log('\u00A9 2026 '+AUTOR+' \u2014 Todos os direitos reservados. Copia ou republicacao sem autorizacao e proibida.');
+  }catch(e){}
+  var top=(window.top===window);
+  if(top){
+    var h=location.hostname,p=location.protocol;
+    var ok=(p==='file:')||!h||h===OFICIAL_HOST||h==='localhost'||h==='127.0.0.1';
+    if(!ok){
+      var b=document.createElement('div');
+      b.setAttribute('style','position:fixed;left:0;right:0;top:0;z-index:2147483647;background:#7a1f1f;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 40px 10px 14px;text-align:center');
+      b.innerHTML='Esta \u00e9 uma c\u00f3pia n\u00e3o oficial. A vers\u00e3o original, de '+AUTOR+', est\u00e1 em: <a style="color:#ffe27a" href="'+OFICIAL_URL+'">'+OFICIAL_URL+'</a>';
+      var x=document.createElement('span');x.textContent='\u2715';x.setAttribute('style','position:absolute;right:14px;top:8px;cursor:pointer');x.onclick=function(){b.remove()};b.appendChild(x);
+      var add=function(){document.body.appendChild(b)};
+      if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
+    }
+  }
+  if(!PROTEGER)return;
+  var st=document.createElement('style');
+  st.textContent='html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}';
+  (document.head||document.documentElement).appendChild(st);
+  var stop=function(e){e.preventDefault();return false};
+  document.addEventListener('contextmenu',stop,true);
+  document.addEventListener('dragstart',stop,true);
+  document.addEventListener('copy',function(e){var t=e.target&&e.target.tagName;if(/INPUT|TEXTAREA/.test(t||''))return;stop(e)},true);
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;
+    if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&(k==='u'||k==='s'))){e.preventDefault();e.stopPropagation()}
+  },true);
+})();
 
 </script>
 </body>
