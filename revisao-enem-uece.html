@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<!-- Criado por Prof. Dr. Vitor Martins · © 2026 · Todos os direitos reservados. Uso em sala de aula autorizado; reprodução, venda ou republicação sem autorização do autor é proibida. -->
+<!-- Revisão ENEM e UECE. © 2026 Prof. Dr. Vitor Martins. Todos os direitos reservados. Proibida a cópia ou alteração sem autorização do autor. -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="author" content="Prof. Dr. Vitor Martins">
-<meta name="copyright" content="© 2026 Prof. Dr. Vitor Martins. Todos os direitos reservados.">
 <title>Revisão ENEM e UECE</title>
+<meta name="claude:search" content="Aplicativo de revisão de Química para o ENEM e o vestibular da UECE: resumos por tema, simulados nos dois estilos com gabarito comentado, desempenho por tema e plano de revisão. A tela inicial é um painel índigo e amarelo com simulado rápido e os 13 temas. Criado por Prof. Dr. Vitor Martins.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
 <style>
 
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef0fd;--fg:#141638;--mut:#4f5388;--card:#fff;--line:#d3d6f5;--acc:#3730a3;--ok:#1a6b3a;--okb:rgba(40,160,90,.15);--bad:#9a2f12;--badb:rgba(220,90,50,.15);--sh:0 2px 10px rgba(20,50,110,.1);--cold:#2f7fd1;--hot:#d1481f;--grn:#2e9b4f;--org:#e08a3a;--pur:#b45bd1}
@@ -79,41 +80,58 @@ ol.sol{padding-left:22px;margin:6px 0}ol.sol li{margin-bottom:4px}
 .rd .msg ul li:before{left:6px;top:15px;width:7px;height:7px;background:#d97706}
 @media(max-width:520px){#tabs button{font-size:.74rem;padding:10px 2px;white-space:normal;line-height:1.15}.thg{grid-template-columns:1fr 1fr}.thg button{font-size:.85rem;padding:8px 9px;min-height:58px}.thg button b.n{display:none}}
 .btns button[aria-pressed=true]{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700}button:disabled{opacity:.45;cursor:not-allowed}
+/* ===== aplicativo ===== */
+:root{color-scheme:light;padding:0;--bg:#fff;--fg:#14163a;--mut:#53577f;--card:#fff;--line:#dcdef0;--acc:#3730a3;--soft:#f0f0fb;--sol:#f5b301;--hero:#3730a3;--sh:none;--nav:0px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1130;--fg:#eceefc;--mut:#abafe0;--card:#0f1130;--line:#31356f;--acc:#b3bdff;--soft:#1b1e4a;--hero:#2d2794;--sh:none}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1130;--fg:#eceefc;--mut:#abafe0;--card:#0f1130;--line:#31356f;--acc:#b3bdff;--soft:#1b1e4a;--hero:#2d2794;--sh:none}
+*{min-width:0}body{font-family:Archivo,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1160px;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(var(--nav) + env(safe-area-inset-bottom,0px) + 24px)}
+header.top{all:unset;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-bottom:18px}
+.marca{display:flex;align-items:center;gap:4px 12px}.marca h1{font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:800;font-stretch:82%;line-height:1.05;margin:0}
+.marca p{margin:0;padding-left:12px;border-left:2px solid var(--line);font-size:14px;line-height:1.25;color:var(--mut)}.marca strong{display:block;color:var(--fg);white-space:nowrap}
+.sh{display:flex;gap:4px;margin-left:auto}
+#tabs{display:flex;gap:4px;padding:0;margin:0;border:0;background:none;box-shadow:none;border-radius:0}
+#tabs a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;border-radius:8px;font-weight:600;color:var(--mut);text-decoration:none}
+#tabs a[aria-current]{background:var(--acc);color:var(--bg)}#tabs svg{display:none;width:23px;height:23px;margin:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button,select{box-shadow:none;min-height:44px;border-radius:10px;font-weight:600}button.sm{padding:6px 13px;font-size:15px}
+.card{border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0;margin:0}#view>.card:first-child{border-top:0;padding-top:0}
+h3{font-size:1.25rem;font-weight:800;font-stretch:88%;line-height:1.2}.rd h3{font-size:1.45rem;border:0;padding:0}
+.grp{margin-bottom:12px}.grp>b{font-size:15px}
+.tile,.msg{background:var(--soft)}.tile small{font-size:14px}.tile b{font-size:1.25rem}
+.rd ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:10px}.rd ul li{margin:0;background:var(--soft);line-height:1.5}.rd .msg{background:var(--soft);border-left:0}.rd .msg ul{gap:0 20px}
+.rd ul li:before{background:var(--sol);top:18px}.rd .msg ul li:before{background:var(--sol)}
+.prat{margin:12px 0 0;font-size:15px}.prat a{color:var(--acc);font-weight:600;text-underline-offset:3px;display:inline-block;padding:6px 0;margin-right:14px}
+.bar{background:var(--soft)}#xgrid button{min-height:40px}#xgrid{gap:6px}
+#xo button{min-height:50px;font-weight:500;line-height:1.35;border-width:2px}
+.hero{background:var(--hero);color:#fff;border-radius:16px;padding:clamp(20px,3.4vw,38px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 40px;align-items:end}
+.hero h2{margin:0 0 6px;font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.05;font-weight:800;font-stretch:84%}.hero p{margin:0 0 18px;max-width:52ch;line-height:1.45}
+.hero .btns{margin:0}.hero button{border:0;background:#fff;color:#241d80;font-weight:700;min-height:48px;padding:8px 18px}.hero button.y{background:var(--sol);color:#1d1600}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.nums div{border-top:3px solid var(--sol);padding-top:8px;font-size:14px;line-height:1.25}.nums b{display:block;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.1;font-stretch:84%}
+.temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 28px;margin-top:6px}
+.temas a{display:block;padding:13px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.temas a:hover b{text-decoration:underline;text-underline-offset:3px}
+.temas span{display:flex;justify-content:space-between;gap:12px;line-height:1.3}.temas i.v{font-style:normal;flex:none;color:var(--mut);font-size:15px}.temas .bar{height:8px;margin-top:8px}
+footer{border-top:1px solid var(--line);margin-top:10px;padding-top:12px;color:var(--mut);font-size:14px}footer p{margin:0 0 6px}footer strong{color:var(--fg)}
+.thg button b.n{background:var(--soft)}
+@media (max-width:820px){:root{--nav:64px}
+#tabs{position:fixed;z-index:9;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));gap:0}
+#tabs a{flex:1;flex-direction:column;justify-content:center;gap:3px;padding:6px 0;min-height:56px;font-size:13px;line-height:1.15}#tabs svg{display:block}
+#tabs a[aria-current]{background:none;color:var(--acc)}
+.hero{grid-template-columns:minmax(0,1fr)}.hero .btns button{flex:1 1 40%}}
+@media(max-width:560px){.marca{flex-direction:column;align-items:flex-start}.marca p{border:0;padding:0}.marca strong{display:inline}header.top{margin-bottom:12px}#tabs a{flex:1 1 auto;padding:6px 1px;font-stretch:88%}}
+#view b{flex-shrink:0}.temas span b{flex-shrink:1!important}
+@media(max-width:520px){.thg button{font-size:14px;min-height:60px}.thg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<header><h1>Revisão ENEM e UECE <small class="por" style="font-size:.5em;font-weight:600;opacity:.88;margin-left:.7em;white-space:nowrap;display:inline-block">por Prof. Dr. Vitor Martins</small></h1><p>Resumos por tema, perfil das provas, simulados no estilo ENEM e UECE com gabarito comentado e plano de revisão.</p></header>
-<div id="tabs" role="group" aria-label="Atividade"></div>
+<header class="top"><div class="marca"><h1>Revisão ENEM e UECE</h1><p id="au1" translate="no">Criado por <strong>Prof. Dr. Vitor Martins</strong></p></div>
+<nav id="tabs" aria-label="Seções"></nav><div class="sh"><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></div></header>
 <div id="view"></div>
-<p class="mut" style="font-size:.88rem">Questões originais, escritas por tema e estilo das provas do ENEM e da UECE (não são questões oficiais). Massas atômicas aproximadas; use a folha de constantes.</p>
+<footer><p>Questões originais, no tema e no estilo das provas do ENEM e da UECE (não são questões oficiais). Massas atômicas aproximadas; use a folha de constantes.</p><p id="au2" translate="no">© 2026 <strong>Prof. Dr. Vitor Martins</strong>. Todos os direitos reservados. Proibida a cópia ou alteração sem autorização do autor.</p></footer>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-const fm=(x,d=2)=>(+x).toFixed(d).replace(".",",");
-const cs=c=>String(c).replace(".",",");
-const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const smooth=k=>{k=clamp(k,0,1);return k*k*(3-2*k)};
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const rdc=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const tiles=a=>a.map(([x,y])=>`<div class="tile"><small>${x}</small><b>${y}</b></div>`).join("");
-const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
-const CV=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
-const SUP="⁰¹²³⁴⁵⁶⁷⁸⁹";const sup=n=>String(n).split("").map(c=>c=="-"?"⁻":SUP[+c]).join("");
-function sci(x,d=2){if(x==0)return"0";const e=Math.floor(Math.log10(Math.abs(x))),m=x/Math.pow(10,e);if(e>=-2&&e<=3)return fm(x,Math.abs(x)<1?4:2);return fm(m,d)+"×10"+sup(e)}
-function mkCanvas(id,w,h){const c=$(id),d=window.devicePixelRatio||1;c.width=w*d;c.height=h*d;const x=c.getContext("2d");x.scale(d,d);return x}
-function rr(cx,x,y,w,h,r){cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,w,h,r);else cx.rect(x,y,w,h)}
-function lineChart(o){const W=440,H=o.h||250,l=50,r=14,t=12,b=40,X=v=>l+(v-o.x0)/(o.x1-o.x0)*(W-l-r),Y=v=>H-b-(v-o.y0)/(o.y1-o.y0)*(H-b-t);let g="";
- for(let i=0;i<=4;i++){const v=o.y0+(o.y1-o.y0)*i/4;g+=`<line class="ax" x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tk" x="${l-6}" y="${Y(v)+4}" text-anchor="end">${o.fy?o.fy(v):fm(v,2)}</text>`}
- for(let i=0;i<=5;i++){const v=o.x0+(o.x1-o.x0)*i/5;g+=`<line class="ax" x1="${X(v)}" x2="${X(v)}" y1="${t}" y2="${H-b}"/><text class="tk" x="${X(v)}" y="${H-b+15}" text-anchor="middle">${o.fx?o.fx(v):fm(v,1)}</text>`}
- (o.vl||[]).forEach(q=>{if(q[0]>=o.x0&&q[0]<=o.x1)g+=`<line x1="${X(q[0])}" x2="${X(q[0])}" y1="${t}" y2="${H-b}" stroke="var(--mut)" stroke-dasharray="3 3"/><text class="tl" x="${X(q[0])+3}" y="${t+11}">${q[1]}</text>`});
- (o.lines||[]).forEach(L=>{g+=`<polyline fill="none" stroke="${L.c}" stroke-width="${L.w||2.5}" ${L.d?`stroke-dasharray="${L.d}"`:""} points="${L.p.map(q=>X(q[0]).toFixed(1)+","+Y(q[1]).toFixed(1)).join(" ")}"/>`});
- (o.marks||[]).forEach(m=>{g+=`<circle cx="${X(m[0])}" cy="${Y(m[1])}" r="6" fill="${m[2]||"var(--fg)"}" stroke="var(--card)" stroke-width="2"/>`});
- g+=`<text class="tk" x="${(l+W-r)/2}" y="${H-6}" text-anchor="middle">${o.xl}</text><text class="tk" transform="translate(12 ${(t+H-b)/2}) rotate(-90)" text-anchor="middle">${o.yl}</text>`;
- const lg=(o.leg||[]).map(q=>`<span style="margin-right:12px"><span style="color:${q[1]}">●</span> ${q[0]}</span>`).join("");
- return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.al||"Gráfico"}">${g}</svg>${lg?`<div class="mut" style="font-size:.85rem;text-align:center">${lg}</div>`:""}`}
-
-
+/* Revisão ENEM e UECE. © 2026 Prof. Dr. Vitor Martins. Todos os direitos reservados. Proibida a cópia ou alteração sem autorização do autor. */
 /* ===== temas e resumos ===== */
 const TH=[
 {id:"at",n:"Atomística, tabela periódica e radioatividade",sim:"Tabela periódica interativa",pts:["Modelos: Dalton (esfera), Thomson (pudim de passas), Rutherford (núcleo), Bohr (níveis de energia): elétron que volta ao nível de origem emite luz de cor característica.","Z = prótons; A = Z + nêutrons. Isótopos: mesmo Z; isóbaros: mesmo A; isótonos: mesmo nº de nêutrons.","Distribuição por subníveis: 1s 2s 2p 3s 3p 4s 3d 4p… Ao formar cátion, perde-se primeiro o elétron da camada mais externa (4s antes de 3d).","Raio atômico: aumenta para baixo no grupo e para a esquerda no período. Energia de ionização e eletronegatividade: o contrário.","Radioatividade: α (⁴₂He) reduz A em 4 e Z em 2; β (⁰₋₁e) mantém A e aumenta Z em 1; γ é radiação sem massa.","Meia-vida: após n meias-vidas, resta 1/2ⁿ da amostra.","Subníveis cabem 2 (s), 6 (p), 10 (d) e 14 (f) elétrons; números quânticos: n (1, 2, 3…), ℓ (0 a n−1), mℓ (−ℓ a +ℓ), ms (±½)."],ck:["A 1ª energia de ionização não cresce sempre ao longo do período: Mg > Al e P > S.","Cátions são menores que o átomo neutro; ânions são maiores."]},
@@ -331,11 +349,65 @@ Q("amb","enem","O etanol da cana-de-açúcar é considerado um combustível de b
 Q("amb","enem","Pilhas e baterias descartadas no lixo comum podem conter Pb, Cd e Hg.","O risco ambiental desses metais está no fato de eles:",["se decomporem rápido em CO₂","serem biodegradáveis","contaminarem solo e água e se acumularem na cadeia alimentar","reagirem só com o gás nitrogênio","aumentarem o pH do mar"],2,"Metais pesados não são degradados; bioacumulam e se concentram ao longo da cadeia alimentar (biomagnificação).");
 Q("amb","enem","O metano de aterros é um gás de efeito estufa cerca de 28 vezes mais potente que o CO₂. Algumas usinas queimam o biogás: CH₄ + 2 O₂ → CO₂ + 2 H₂O.","Queimar o metano reduz o impacto climático porque:",["forma ozônio","converte o CH₄ em CO₂, gás de menor potencial de aquecimento, e ainda pode gerar energia","produz mais metano","elimina todo o carbono do ar","forma CFCs"],1,"CO₂ aquece menos que o CH₄ por molécula; além disso, a energia da combustão pode ser aproveitada.");
 Q("amb","uece","","No ar seco da troposfera, os dois gases mais abundantes são o N₂ (cerca de 78%) e o O₂ (cerca de 21%). O terceiro mais abundante é o:",["dióxido de carbono","argônio","neônio","vapor de água"],1,"O argônio representa cerca de 0,93%, bem mais que o CO₂ (cerca de 0,04%).");
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const fm=(x,d=2)=>(+x).toFixed(d).replace(".",",");
+const cs=c=>String(c).replace(".",",");
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const smooth=k=>{k=clamp(k,0,1);return k*k*(3-2*k)};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rdc=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const tiles=a=>a.map(([x,y])=>`<div class="tile"><small>${x}</small><b>${y}</b></div>`).join("");
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const CV=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+const SUP="⁰¹²³⁴⁵⁶⁷⁸⁹";const sup=n=>String(n).split("").map(c=>c=="-"?"⁻":SUP[+c]).join("");
+function sci(x,d=2){if(x==0)return"0";const e=Math.floor(Math.log10(Math.abs(x))),m=x/Math.pow(10,e);if(e>=-2&&e<=3)return fm(x,Math.abs(x)<1?4:2);return fm(m,d)+"×10"+sup(e)}
+function mkCanvas(id,w,h){const c=$(id),d=window.devicePixelRatio||1;c.width=w*d;c.height=h*d;const x=c.getContext("2d");x.scale(d,d);return x}
+function rr(cx,x,y,w,h,r){cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,w,h,r);else cx.rect(x,y,w,h)}
+function lineChart(o){const W=440,H=o.h||250,l=50,r=14,t=12,b=40,X=v=>l+(v-o.x0)/(o.x1-o.x0)*(W-l-r),Y=v=>H-b-(v-o.y0)/(o.y1-o.y0)*(H-b-t);let g="";
+ for(let i=0;i<=4;i++){const v=o.y0+(o.y1-o.y0)*i/4;g+=`<line class="ax" x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tk" x="${l-6}" y="${Y(v)+4}" text-anchor="end">${o.fy?o.fy(v):fm(v,2)}</text>`}
+ for(let i=0;i<=5;i++){const v=o.x0+(o.x1-o.x0)*i/5;g+=`<line class="ax" x1="${X(v)}" x2="${X(v)}" y1="${t}" y2="${H-b}"/><text class="tk" x="${X(v)}" y="${H-b+15}" text-anchor="middle">${o.fx?o.fx(v):fm(v,1)}</text>`}
+ (o.vl||[]).forEach(q=>{if(q[0]>=o.x0&&q[0]<=o.x1)g+=`<line x1="${X(q[0])}" x2="${X(q[0])}" y1="${t}" y2="${H-b}" stroke="var(--mut)" stroke-dasharray="3 3"/><text class="tl" x="${X(q[0])+3}" y="${t+11}">${q[1]}</text>`});
+ (o.lines||[]).forEach(L=>{g+=`<polyline fill="none" stroke="${L.c}" stroke-width="${L.w||2.5}" ${L.d?`stroke-dasharray="${L.d}"`:""} points="${L.p.map(q=>X(q[0]).toFixed(1)+","+Y(q[1]).toFixed(1)).join(" ")}"/>`});
+ (o.marks||[]).forEach(m=>{g+=`<circle cx="${X(m[0])}" cy="${Y(m[1])}" r="6" fill="${m[2]||"var(--fg)"}" stroke="var(--card)" stroke-width="2"/>`});
+ g+=`<text class="tk" x="${(l+W-r)/2}" y="${H-6}" text-anchor="middle">${o.xl}</text><text class="tk" transform="translate(12 ${(t+H-b)/2}) rotate(-90)" text-anchor="middle">${o.yl}</text>`;
+ const lg=(o.leg||[]).map(q=>`<span style="margin-right:12px"><span style="color:${q[1]}">●</span> ${q[0]}</span>`).join("");
+ return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.al||"Gráfico"}">${g}</svg>${lg?`<div class="mut" style="font-size:.85rem;text-align:center">${lg}</div>`:""}`}
+
 
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const TABS=[["res","Resumos"],["sim","Simulado"],["des","Meu desempenho"],["pc","Provas comentadas"]];
+const TABS=[["ini","Início","inicio"],["res","Resumos","resumos"],["sim","Simulado","simulado"],["des","Desempenho","desempenho"],["pc","Provas","provas"]];
 const LT="ABCDE",TN=Object.fromEntries(TH.map(t=>[t.id,t.n]));
-const store={get(){try{return JSON.parse(localStorage.getItem("revQuim")||"[]")}catch(e){return[]}},set(h){try{localStorage.setItem("revQuim",JSON.stringify(h))}catch(e){}}};
+/* ===== resultados (na conta da pessoa, com cópia neste aparelho) ===== */
+const CHS="revQuim",CHX="revAndamento";let HS=[],dono="",col=null,filaDb=Promise.resolve();
+try{const g=JSON.parse(localStorage.getItem(CHS)||"null");if(g&&g.h){HS=g.h;dono=g.dono||""}}catch(e){}
+const guardaH=()=>{try{localStorage.setItem(CHS,JSON.stringify({h:HS,dono}))}catch(e){}};
+const limpo=({k,...r})=>r;
+function noDb(fn){if(col)filaDb=filaDb.then(fn).catch(()=>{})}
+function envia(s){noDb(async()=>{await col.doc("s"+s.d).set(limpo(s));s.k=1;guardaH()})}
+const store={get:()=>HS,
+ add(s){HS.push(s);const fora=HS.length>60?HS.splice(0,HS.length-60):[];guardaH();envia(s);fora.forEach(o=>noDb(()=>col.doc("s"+o.d).delete()))},
+ limpa(){const v=HS;HS=[];guardaH();v.forEach(o=>noDb(()=>col.doc("s"+o.d).delete()))}};
+async function conecta(){const C=window.claude;if(!C?.use)return;
+ try{const[db,user]=await Promise.all([C.use("db"),C.use("user")]);if(!db||!user)return;const eu=await user.id();if(!eu)return;
+  if(dono&&dono!==eu){HS=[];if(X.ph=="run"){X.ph="setup";guardaX()}} // aparelho compartilhado: não mistura alunos
+  dono=eu;guardaH();const c=db.collection("data/users/"+eu);
+  c.onSnapshot(sn=>{if(sn.metadata?.fromCache)return;const srv={};
+   for(const d of sn.docs){const r=d.data();if(/^s\d+$/.test(d.id)&&r&&r.by&&+r.n)srv[d.id]={d:+r.d,hit:+r.hit,n:+r.n,secs:+r.secs||0,by:Object.fromEntries(Object.entries(r.by).filter(([k])=>TN[k]).map(([k,v])=>[k,{a:+v.a||0,n:+v.n||1}])),st:["misto","enem","uece"].includes(r.st)?r.st:"misto",k:1}}
+   const novos=HS.filter(s=>!s.k&&!srv["s"+s.d]);HS=[...Object.values(srv),...novos].sort((a,b)=>a.d-b.d);guardaH();
+   if(!col){col=c;novos.forEach(envia)}
+   if(TAB=="ini")viewIni();else if(TAB=="des")viewDes()},()=>{});
+ }catch(e){}}
+/* simulado em andamento: fica neste aparelho para continuar depois */
+function guardaX(){try{if(X.ph!="run")return localStorage.removeItem(CHX);localStorage.setItem(CHX,JSON.stringify({b:QB.length,ex:X.ex.map(e=>[QB.indexOf(e.q),e.ord,e.sel,e.flag]),i:X.i,el:curT(),tl:X.tl,mode:X.mode,st:X.st}))}catch(e){}}
+function retomaX(){try{const g=JSON.parse(localStorage.getItem(CHX)||"null");if(!g||g.b!=QB.length)return;
+ Object.assign(X,{ex:g.ex.map(([q,ord,sel,flag])=>({q:QB[q],ord,sel,flag,t:0})),i:g.i,t0:Date.now()-g.el*1000,tl:g.tl,mode:g.mode,st:g.st,ph:"run",conf:0,res:null})}catch(e){}}
+addEventListener("pagehide",()=>{if(X.ph=="run")guardaX()});
+/* simulador do Quim. IA para cada tema */
+const QIA="https://claude.ai/artifact/SU7GqtaU33N4F76hwFHc7f#";
+const SIM={at:[["tabela-periodica","Tabela periódica"],["modelos-atomicos","Modelos atômicos"]],lig:[["geometria-molecular","Geometria molecular"],["construtor-moleculas","Construtor de moléculas"]],ino:[["funcoes-inorganicas","Funções inorgânicas"],["reacoes-quimicas","Balanceamento"]],mol:[["mol-estequiometria","Mol e estequiometria"],["corrida-do-mol","Corrida do mol"]],gas:[["gases","Simulador de gases"]],sol:[["laboratorio-solucoes","Laboratório de soluções"]],sep:[["separacao-misturas","Separação de misturas"],["memoria-vidrarias","Memória de vidrarias"]],ter:[["termoquimica","Termoquímica"]],cin:[["cinetica-quimica","Cinética química"]],equ:[["equilibrio-quimico","Equilíbrio químico"],["ph-titulacao","pH e titulação"]],ele:[["eletroquimica","Eletroquímica"]],org:[["quimica-organica","Química orgânica"]],amb:[["quimica-ambiental","Química ambiental"]]};
+const praticar=t=>SIM[t].map(([k,n])=>`<a href="${QIA}${k}" target="_blank" rel="noopener">${n} ↗</a>`).join("");
 const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const RV={th:"at"},X={ph:"setup",st:"misto",mode:"prova",n:10,lim:0,ths:new Set(TH.map(t=>t.id)),ex:[],i:0,t0:0,tl:0,res:null,flt:"todas",conf:0};
 /* ===== resumos ===== */
@@ -343,16 +415,16 @@ const FR=[["Orgânica",25,30],["Atomística, tabela e radioatividade",5,14],["Mo
 function perfil(){return `<div class="card"><h3>O que mais cai nas provas</h3><p class="mut" style="margin-top:0;font-size:.92rem">Levantamento por tema das questões de Química: ENEM 2020 a 2025 (dia 2; valores aproximados) e UECE 2020.2 a 2025.1 (148 questões). Use para decidir por onde começar.</p><div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin:4px 0 12px;font-size:.92rem;font-weight:600"><span style="display:inline-flex;align-items:center;gap:8px"><i style="display:inline-block;width:28px;height:10px;border-radius:5px;background:#3b6fe0"></i>UECE</span><span style="display:inline-flex;align-items:center;gap:8px"><i style="display:inline-block;width:28px;height:10px;border-radius:5px;background:#f5b301"></i>ENEM</span></div>${FR.map(([n,e,u])=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:.9rem;gap:8px;flex-wrap:wrap"><span>${n}</span><span class="mut">ENEM ≈ ${e}% · UECE ${u}%</span></div><div class="bar" style="height:8px"><i style="width:${Math.min(100,u*3)}%;background:#3b6fe0"></i></div><div class="bar" style="height:8px;margin-top:3px"><i style="width:${Math.min(100,e*3)}%;background:#f5b301"></i></div></div>`).join("")}</div>`}
 function viewRes(){const t=TH.find(x=>x.id==RV.th),nq=QB.filter(q=>q.t==t.id).length;
  $("view").innerHTML=`<div class="card"><h3>Escolha o tema</h3><div class="thg" id="rth">${TH.map((x,i)=>`<button data-t="${x.id}" aria-pressed="${x.id==RV.th}"><b class="n">${i+1}</b><span>${x.n}</span></button>`).join("")}</div></div>
-<div class="card rd"><h3>${t.n}</h3><ul>${t.pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="msg"><b>Cuidado na prova</b><ul style="margin:6px 0 0">${t.ck.map(p=>`<li>${p}</li>`).join("")}</ul></div><p class="mut" style="margin:10px 0 0;font-size:.92rem">Para praticar: ${t.sim} (no Química Interativa).</p><div class="btns" style="margin-top:10px"><button class="p" id="rtr">Treinar este tema (${nq} questões)</button></div></div>
+<div class="card rd"><h3>${t.n}</h3><ul>${t.pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="msg"><b>Cuidado na prova</b><ul style="margin:6px 0 0">${t.ck.map(p=>`<li>${p}</li>`).join("")}</ul></div><p class="prat"><b>Para praticar no Quim. IA:</b> ${praticar(t.id)}</p><div class="btns" style="margin-top:10px"><button class="p" id="rtr">Treinar este tema (${nq} questões)</button></div></div>
 <div class="card"><h3>Folha de constantes</h3><div style="overflow-x:auto"><table><tr><th>Grandeza</th><th>Valor</th></tr><tr><td>Constante de Avogadro</td><td>6,02×10²³ mol⁻¹</td></tr><tr><td>Volume molar nas CNTP</td><td>22,4 L/mol</td></tr><tr><td>Constante dos gases (R)</td><td>0,082 atm·L/(mol·K) ou 8,31 J/(mol·K)</td></tr><tr><td>Kelvin</td><td>K = °C + 273</td></tr><tr><td>Faraday</td><td>96 500 C/mol de elétrons</td></tr><tr><td>Calor específico da água</td><td>1 cal/(g·°C) = 4,18 J/(g·°C)</td></tr><tr><td>Produto iônico da água (25 °C)</td><td>Kw = 10⁻¹⁴ (pH + pOH = 14)</td></tr><tr><td>Massas atômicas usuais</td><td>H 1; C 12; N 14; O 16; Na 23; Mg 24; S 32; Cl 35,5; Ca 40; Fe 56; Cu 63,5; Zn 65</td></tr></table></div></div>
 ${perfil()}`;
  $("rth").querySelectorAll("button").forEach(b=>b.onclick=()=>{RV.th=b.dataset.t;viewRes()});
- $("rtr").onclick=()=>{X.ths=new Set([t.id]);X.st="misto";X.n=Math.min(10,nq);X.ph="setup";startExam();setTab("sim",1)}}
+ $("rtr").onclick=e=>novo(e.currentTarget,()=>{X.ths=new Set([t.id]);X.st="misto";X.n=Math.min(10,nq);X.ph="setup";startExam();setTab("sim")})}
 /* ===== simulado ===== */
 const pool=()=>QB.filter(q=>X.ths.has(q.t)&&(X.st=="misto"||q.b==X.st));
 function startExam(){const p=pool();if(!p.length)return false;const by={};shuffle(p).forEach(q=>(by[q.t]=by[q.t]||[]).push(q));
  const out=[],keys=shuffle(Object.keys(by));let more=true;const N=Math.min(X.n,p.length);while(out.length<N&&more){more=false;for(const k of keys){if(by[k].length&&out.length<N){out.push(by[k].shift());more=true}}}
- X.ex=shuffle(out).map(q=>{const idx=q.o.map((_,i)=>i),ord=q.f?idx.map((_,i)=>idx[(i+Math.floor(Math.random()*idx.length))%idx.length]):shuffle(idx);return{q,ord,sel:-1,flag:false,t:0}});X.i=0;X.t0=Date.now();X.tl=X.lim?X.ex.length*300:0;X.ph="run";X.res=null;X.conf=0;return true}
+ X.ex=shuffle(out).map(q=>{const idx=q.o.map((_,i)=>i),ord=q.o==OP||q.o==OP4?idx:shuffle(idx);return{q,ord,sel:-1,flag:false,t:0}});X.i=0;X.t0=Date.now();X.tl=X.lim?X.ex.length*300:0;X.ph="run";X.res=null;X.conf=0;guardaX();return true}
 function curT(){return(Date.now()-X.t0)/1000}
 function viewSim(){if(X.ph=="setup")return simSetup();if(X.ph=="run")return simRun();return simRes()}
 function simSetup(){const p=pool().length;
@@ -383,18 +455,18 @@ function simRun(){const E=X.ex[X.i],q=E.q,L=X.ex.length,study=X.mode=="estudo",l
  $("xo").querySelectorAll("button").forEach(b=>b.onclick=()=>{E.sel=E.sel==+b.dataset.k&&!study?-1:+b.dataset.k;X.conf=0;simRun()});
  $("xgrid").querySelectorAll("button").forEach(b=>b.onclick=()=>{X.i=+b.dataset.i;X.conf=0;simRun()});
  $("xpv").onclick=()=>{X.i--;X.conf=0;simRun()};$("xnx").onclick=()=>{X.i++;X.conf=0;simRun()};$("xfl").onclick=()=>{E.flag=!E.flag;simRun()};
- $("xfin").onclick=()=>{const un=X.ex.filter(e=>e.sel<0).length;if(un&&!X.conf){X.conf=1;simRun();return}finishExam()};tick()}
+ $("xfin").onclick=()=>{const un=X.ex.filter(e=>e.sel<0).length;if(un&&!X.conf){X.conf=1;simRun();return}finishExam()};tick();guardaX()}
 function tick(){const e=$("xtm");if(!e)return;const t=curT();e.textContent=X.tl?"Restam "+fmt(X.tl-t):"Tempo "+fmt(t)}
 function finishExam(){const secs=curT(),by={};
  X.ex.forEach(e=>{const t=e.q.t;by[t]=by[t]||{a:0,n:0};by[t].n++;if(e.sel>=0&&e.ord[e.sel]==e.q.a)by[t].a++});
  const hit=X.ex.filter(e=>e.sel>=0&&e.ord[e.sel]==e.q.a).length,blank=X.ex.filter(e=>e.sel<0).length;
  X.res={hit,n:X.ex.length,blank,secs,by,st:X.st,mode:X.mode};X.ph="res";X.flt="todas";
- const h=store.get();h.push({d:Date.now(),hit,n:X.ex.length,secs:Math.round(secs),by,st:X.st});store.set(h.slice(-60));viewSim()}
+ store.add({d:Date.now(),hit,n:X.ex.length,secs:Math.round(secs),by,st:X.st});guardaX();viewSim();window.scrollTo(0,0)}
 function simRes(){const R=X.res,pc=R.hit/R.n*100,th=Object.entries(R.by).map(([k,v])=>({k,...v,p:v.a/v.n*100})).sort((a,b)=>a.p-b.p),weak=th.filter(t=>t.p<60);
  const F={todas:()=>true,erradas:e=>e.sel>=0&&e.ord[e.sel]!=e.q.a,branco:e=>e.sel<0,marcadas:e=>e.flag};
  $("view").innerHTML=`<div class="card"><h3>${pc>=70?"🏆":pc>=50?"🎖️":"📚"} Resultado do simulado</h3><div style="font-size:2.6rem;font-weight:800;color:var(--acc);line-height:1.1">${R.hit} <span style="font-size:1.1rem;font-weight:400" class="mut">de ${R.n} (${fm(pc,0)}%)</span></div><div class="tiles" style="margin:10px 0">${tiles([["Acertos",String(R.hit)],["Erros",String(R.n-R.hit-R.blank)],["Em branco",String(R.blank)],["Tempo",fmt(R.secs)]])}</div></div>
  <div class="card"><h3>Desempenho por tema</h3>${th.map(t=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:.92rem"><span>${TN[t.k]}</span><b>${t.a}/${t.n} · ${fm(t.p,0)}%</b></div><div class="bar"><i style="width:${t.p}%;background:${t.p>=70?"var(--ok)":t.p>=50?"var(--org)":"var(--bad)"}"></i></div></div>`).join("")}</div>
- <div class="card"><h3>Plano de revisão</h3>${weak.length?`<p style="margin-top:0">Priorize estes temas (abaixo de 60%):</p>${weak.map(t=>{const T=TH.find(x=>x.id==t.k);return`<div style="margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:12px"><b>${T.n}</b> <span class="mut">(${fm(t.p,0)}%)</span><div class="mut" style="font-size:.9rem">Simulador: ${T.sim}</div><div class="btns" style="margin:6px 0 0"><button class="sm" data-r="${t.k}">Ler o resumo</button><button class="sm" data-tr="${t.k}">Treinar o tema</button></div></div>`}).join("")}`:`<p style="margin:0">Nenhum tema abaixo de 60%. Faça outro simulado, com mais questões ou outro estilo, para continuar treinando.</p>`}</div>
+ <div class="card"><h3>Plano de revisão</h3>${weak.length?`<p style="margin-top:0">Priorize estes temas (abaixo de 60%):</p>${weak.map(t=>{const T=TH.find(x=>x.id==t.k);return`<div style="margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:12px"><b>${T.n}</b> <span class="mut">(${fm(t.p,0)}%)</span><div class="prat"><b>No Quim. IA:</b> ${praticar(t.k)}</div><div class="btns" style="margin:6px 0 0"><button class="sm" data-r="${t.k}">Ler o resumo</button><button class="sm" data-tr="${t.k}">Treinar o tema</button></div></div>`}).join("")}`:`<p style="margin:0">Nenhum tema abaixo de 60%. Faça outro simulado, com mais questões ou outro estilo, para continuar treinando.</p>`}</div>
  <div class="card"><h3>Gabarito comentado</h3><div class="btns" id="xf">${[["todas","Todas"],["erradas","Erradas"],["branco","Em branco"],["marcadas","Marcadas"]].map(([k,n])=>`<button class="sm" data-k="${k}" aria-pressed="${X.flt==k}">${n}</button>`).join("")}</div>${X.ex.map((e,i)=>({e,i})).filter(o=>F[X.flt](o.e)).map(({e,i})=>{const q=e.q,ok=e.sel>=0&&e.ord[e.sel]==q.a,rk=e.ord.indexOf(q.a);
   return`<div style="border-top:1px solid var(--line);padding:10px 0"><div class="mut" style="font-size:.85rem">Questão ${i+1} · ${TN[q.t]} · ${q.b=="enem"?"ENEM":"UECE"} · <b style="color:${e.sel<0?"var(--mut)":ok?"var(--ok)":"var(--bad)"}">${e.sel<0?"em branco":ok?"acertou":"errou"}</b></div>${q.tx?`<div style="white-space:pre-line;font-size:.9rem;margin:4px 0" class="mut">${q.tx}</div>`:""}<div style="margin:4px 0"><b>${q.q}</b></div>${e.ord.map((oi,k)=>`<div style="padding:2px 0;${oi==q.a?"color:var(--ok);font-weight:700":k==e.sel?"color:var(--bad)":""}">${LT[k]}) ${q.o[oi]}${oi==q.a?" ✓":k==e.sel?" (sua resposta)":""}</div>`).join("")}<div class="msg"><b>Gabarito: ${LT[rk]}.</b> ${q.e}</div></div>`}).join("")||`<p class="mut">Nenhuma questão neste filtro.</p>`}</div>
  <div class="btns"><button class="p" id="xag">Novo simulado</button></div>`;
@@ -406,59 +478,35 @@ function simRes(){const R=X.res,pc=R.hit/R.n*100,th=Object.entries(R.by).map(([k
 function viewDes(){const h=store.get(),tot={};h.forEach(s=>Object.entries(s.by).forEach(([k,v])=>{tot[k]=tot[k]||{a:0,n:0};tot[k].a+=v.a;tot[k].n+=v.n}));
  $("view").innerHTML=`<div class="card"><h3>Seu desempenho acumulado</h3>${h.length?TH.filter(t=>tot[t.id]).map(t=>{const v=tot[t.id],p=v.a/v.n*100;return`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:.92rem"><span>${t.n}</span><b>${v.a}/${v.n} · ${fm(p,0)}%</b></div><div class="bar"><i style="width:${p}%;background:${p>=70?"var(--ok)":p>=50?"var(--org)":"var(--bad)"}"></i></div></div>`}).join(""):`<p class="mut" style="margin:0">Ainda não há simulados. Faça um na aba Simulado.</p>`}</div>
  ${h.length?`<div class="card"><h3>Últimos simulados</h3><div style="overflow-x:auto"><table><tr><th>Data</th><th>Estilo</th><th>Acertos</th><th>Tempo</th></tr>${h.slice(-10).reverse().map(s=>`<tr><td>${new Date(s.d).toLocaleDateString("pt-BR")}</td><td>${{misto:"Misto",enem:"ENEM",uece:"UECE"}[s.st]}</td><td>${s.hit}/${s.n} (${fm(s.hit/s.n*100,0)}%)</td><td>${fmt(s.secs)}</td></tr>`).join("")}</table></div><p class="mut" style="font-size:.85rem">Os resultados ficam guardados neste aparelho e neste navegador.</p><div class="btns"><button class="sm" id="xrs">Apagar histórico</button></div></div>`:""}`;
- if($("xrs"))$("xrs").onclick=()=>{if($("xrs").dataset.c){store.set([]);viewDes()}else{$("xrs").dataset.c=1;$("xrs").textContent="Toque de novo para apagar"}}}
+ if($("xrs"))$("xrs").onclick=()=>{if($("xrs").dataset.c){store.limpa();viewDes()}else{$("xrs").dataset.c=1;$("xrs").textContent="Toque de novo para apagar"}}}
 /* ===== init ===== */
-let TAB="res";
+let TAB="ini";
 function viewPc(){$("view").innerHTML=`<div class="card rd"><h3>Provas comentadas</h3><p style="line-height:1.65;margin:0 0 10px">O site <b>Provas Comentadas</b>, do Colégio Ari de Sá, reúne provas de anos anteriores com comentários. Nele você encontra as provas do <b>ENEM</b> e da <b>UECE</b> (de 2008 em diante), além de IME e ITA, organizadas por ano.</p><p style="line-height:1.65;margin:0 0 10px">Use depois de resolver os simulados desta página: abra a prova do ano, confira o gabarito e leia os comentários das questões que você errou.</p><div class="msg"><b>Atenção</b><ul style="margin:6px 0 0"><li>O site é externo e precisa de internet.</li><li>O conteúdo e a organização são do colégio, e podem mudar sem aviso.</li></ul></div><div class="btns" style="margin-top:14px"><a class="p" href="https://servicos.aridesa.com.br/provascomentadas/" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;border-radius:999px;text-decoration:none;background:var(--acc);color:var(--bg);font-weight:700">Abrir Provas Comentadas ↗</a></div></div>`}
-function setTab(t,keep){TAB=t;$("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t==t));({res:viewRes,sim:keep?simRun:viewSim,des:viewDes,pc:viewPc})[t]();window.scrollTo(0,0)}
-$("tabs").innerHTML=TABS.map(([k,n])=>`<button data-t="${k}" aria-pressed="false">${n}</button>`).join("");
-$("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+/* iniciar outro simulado com um em andamento pede um segundo toque */
+function novo(b,fn){if(X.ph=="run"&&!b.dataset.c){b.dataset.c=1;b.textContent="Toque de novo para trocar o simulado em andamento";return}fn()}
+function viewIni(){const h=store.get(),tot={};let a=0,n=0;h.forEach(s=>{a+=s.hit;n+=s.n;Object.entries(s.by).forEach(([k,v])=>{tot[k]=tot[k]||{a:0,n:0};tot[k].a+=v.a;tot[k].n+=v.n})});
+ const run=X.ph=="run",resp=run?X.ex.filter(e=>e.sel>=0).length:0;
+ $("view").innerHTML=`<section class="hero"><div>${run?`<h2>Simulado em andamento</h2><p>${resp} de ${X.ex.length} questões respondidas.</p><div class="btns"><button class="y" id="icont">Continuar simulado</button><button id="inovo">Montar outro</button></div>`
+ :`<h2>Simulado rápido de Química</h2><p>10 questões de todos os temas, com gabarito comentado no final.</p><div class="btns" id="iq"><button class="y" data-k="enem">Estilo ENEM</button><button class="y" data-k="uece">Estilo UECE</button><button id="inovo">Montar o meu</button></div>`}</div>
+ <div class="nums"><div><b>${h.length}</b>${h.length==1?"simulado feito":"simulados feitos"}</div><div><b>${n?fm(a/n*100,0)+"%":"–"}</b>de acertos</div><div><b>${QB.length}</b>questões no banco</div></div></section>
+ <div class="card" style="border:0"><h3>Temas</h3><p class="mut" style="margin:0 0 4px">Toque em um tema para ler o resumo. A barra mostra os seus acertos nele.</p><div class="temas">${TH.map(t=>{const v=tot[t.id],p=v?v.a/v.n*100:0;return`<a href="#resumos" data-t="${t.id}"><span><b>${t.n}</b><i class="v">${v?fm(p,0)+"%":"sem treino"}</i></span><div class="bar"><i style="width:${p}%;background:${p>=70?"var(--ok)":p>=50?"var(--org)":"var(--bad)"}"></i></div></a>`}).join("")}</div></div>`;
+ if(run)$("icont").onclick=()=>setTab("sim");else $("iq").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{X.ths=new Set(TH.map(t=>t.id));X.st=b.dataset.k;X.n=10;X.lim=0;X.mode="prova";if(startExam())setTab("sim")});
+ $("inovo").onclick=e=>novo(e.currentTarget,()=>{X.ph="setup";guardaX();setTab("sim")});
+ $("view").querySelectorAll(".temas a").forEach(l=>l.onclick=()=>{RV.th=l.dataset.t})}
+const ICO={ini:"M4 11l8-7 8 7v9h-5v-6H9v6H4z",res:"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h6",sim:"M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2",des:"M5 20v-7M12 20V5M19 20v-10",pc:"M7 3h7l4 4v14H7zM14 3v4h4M10 13h5M10 17h5"};
+$("tabs").innerHTML=TABS.map(([k,n,h])=>`<a href="#${h}" data-t="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[k]}"/></svg>${n}</a>`).join("");
+function abre(t){TAB=t;$("tabs").querySelectorAll("a").forEach(b=>{if(b.dataset.t==t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});({ini:viewIni,res:viewRes,sim:viewSim,des:viewDes,pc:viewPc})[t]();window.scrollTo(0,0)}
+function setTab(t){const h=TABS.find(x=>x[0]==t)[2];if(location.hash=="#"+h)abre(t);else location.hash=h}
+function rota(){const t=TABS.find(x=>"#"+x[2]==location.hash);abre(t?t[0]:"ini")}
+retomaX();
 setInterval(()=>{if(TAB=="sim"&&X.ph=="run"){if(X.tl&&curT()>=X.tl){finishExam();return}tick()}},1000);
-document.addEventListener("keydown",e=>{if(TAB!="sim"||X.ph!="run"||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const E=X.ex[X.i],k="abcde".indexOf(e.key.toLowerCase());
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(TAB!="sim"||X.ph!="run"||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const E=X.ex[X.i],k="abcde".indexOf(e.key.toLowerCase());
  if(k>=0&&k<E.ord.length&&e.key.length==1){const stu=X.mode=="estudo";if(stu&&E.sel>=0)return;E.sel=k;X.conf=0;simRun()}else if(e.key=="ArrowRight"&&X.i<X.ex.length-1){X.i++;simRun()}else if(e.key=="ArrowLeft"&&X.i>0){X.i--;simRun()}});
-setTab("res");
-
-</script>
-<p style="text-align:center;font-size:.8rem;opacity:.75;margin:28px 14px 18px;line-height:1.5">Criado por <b>Prof. Dr. Vitor Martins</b> · © 2026 · Todos os direitos reservados. Uso em sala de aula autorizado; reprodução, venda ou republicação sem autorização do autor é proibida.</p>
-<script>
-/* Criado por Prof. Dr. Vitor Martins. Todos os direitos reservados. */
-(function(){
-  var PROTEGER=true;                 /* troque por false para desligar as travas de copia */
-  var AUTOR='Prof. Dr. Vitor Martins';
-  var OFICIAL_HOST='vitormestre02.github.io';
-  var OFICIAL_URL='https://vitormestre02.github.io/Show-QuimIA/revisao-enem-uece.html';
-  window.__autoria=AUTOR;
-  try{
-    console.log('%c'+AUTOR,'font:700 16px sans-serif;color:#0b6e8f');
-    console.log('\u00A9 2026 '+AUTOR+' \u2014 Todos os direitos reservados. Copia ou republicacao sem autorizacao e proibida.');
-  }catch(e){}
-  var top=(window.top===window);
-  if(top){
-    var h=location.hostname,p=location.protocol;
-    var ok=(p==='file:')||!h||h===OFICIAL_HOST||h==='localhost'||h==='127.0.0.1';
-    if(!ok){
-      var b=document.createElement('div');
-      b.setAttribute('style','position:fixed;left:0;right:0;top:0;z-index:2147483647;background:#7a1f1f;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 40px 10px 14px;text-align:center');
-      b.innerHTML='Esta \u00e9 uma c\u00f3pia n\u00e3o oficial. A vers\u00e3o original, de '+AUTOR+', est\u00e1 em: <a style="color:#ffe27a" href="'+OFICIAL_URL+'">'+OFICIAL_URL+'</a>';
-      var x=document.createElement('span');x.textContent='\u2715';x.setAttribute('style','position:absolute;right:14px;top:8px;cursor:pointer');x.onclick=function(){b.remove()};b.appendChild(x);
-      var add=function(){document.body.appendChild(b)};
-      if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
-    }
-  }
-  if(!PROTEGER)return;
-  var st=document.createElement('style');
-  st.textContent='html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}';
-  (document.head||document.documentElement).appendChild(st);
-  var stop=function(e){e.preventDefault();return false};
-  document.addEventListener('contextmenu',stop,true);
-  document.addEventListener('dragstart',stop,true);
-  document.addEventListener('copy',function(e){var t=e.target&&e.target.tagName;if(/INPUT|TEXTAREA/.test(t||''))return;stop(e)},true);
-  document.addEventListener('keydown',function(e){
-    var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;
-    if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&(k==='u'||k==='s'))){e.preventDefault();e.stopPropagation()}
-  },true);
-})();
-
+window.addEventListener("hashchange",rota);
+rota();conecta();
+/* autoria: se o nome do autor sumir ou for trocado na tela, volta ao original */
+const AU=["au1","au2"].map(i=>{const e=$(i);return{e,pai:e.parentNode,h:e.innerHTML}});
+setInterval(()=>{for(const a of AU){if(!a.e.isConnected)a.pai.append(a.e);if(a.e.innerHTML!==a.h)a.e.innerHTML=a.h;a.e.hidden=false}},2000);
 </script>
 </body>
 </html>
